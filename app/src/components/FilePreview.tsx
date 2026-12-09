@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { useI18n } from "@/lib/useI18n";
 import type { FileItem } from "@/lib/types";
 
 interface PreviewSource {
@@ -76,7 +77,7 @@ async function readEpub(buffer: ArrayBuffer): Promise<EpubChapter[]> {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const title = parsed.querySelector("title")?.textContent?.trim()
       || parsed.querySelector("h1,h2,h3")?.textContent?.trim()
-      || `第 ${chapters.length + 1} 节`;
+      || `Section ${chapters.length + 1}`;
     const text = (parsed.body?.textContent || "")
       .replace(/\s+/g, " ")
       .replace(/([。！？!?])/g, "$1\n")
@@ -89,6 +90,7 @@ async function readEpub(buffer: ArrayBuffer): Promise<EpubChapter[]> {
 
 export function FilePreview({ source, onClose }: FilePreviewProps) {
   const { file } = source;
+  const { t } = useI18n();
   const ext = extensionOf(file.name);
   const kind = file.type;
   const pdfRef = useRef<HTMLDivElement | null>(null);
@@ -173,7 +175,7 @@ export function FilePreview({ source, onClose }: FilePreviewProps) {
             await page.render({ canvasContext: context, viewport }).promise;
           }
           if (alive) {
-            if (doc.numPages > limit) setPdfNote(`共 ${doc.numPages} 页，预览前 ${limit} 页`);
+            if (doc.numPages > limit) setPdfNote(t("共 {total} 页，预览前 {limit} 页", { total: doc.numPages, limit }));
             setStatus("ready");
           }
           return;
@@ -207,7 +209,7 @@ export function FilePreview({ source, onClose }: FilePreviewProps) {
         throw new Error("暂不支持打开该文件");
       } catch (reason) {
         if (!alive) return;
-        setError(reason instanceof Error ? reason.message : "文件预览失败");
+        setError(t(reason instanceof Error ? reason.message : "文件预览失败"));
         setStatus("error");
       }
     }
@@ -226,13 +228,13 @@ export function FilePreview({ source, onClose }: FilePreviewProps) {
   const isMarkdown = kind === "md";
 
   return (
-    <div className="file-preview" role="dialog" aria-modal="true" aria-label={`预览 ${file.name}`}>
+    <div className="file-preview" role="dialog" aria-modal="true" aria-label={t("预览 {name}", { name: file.name })}>
       <header className="file-preview__head">
-        <button className="file-preview__close" type="button" onClick={onClose} aria-label="关闭预览">
+        <button className="file-preview__close" type="button" onClick={onClose} aria-label={t("关闭预览")}>
           <Icon name="x" />
         </button>
         <div className="file-preview__title">
-          <p className="file-preview__kicker">PREVIEW</p>
+          <p className="file-preview__kicker">{t("PREVIEW")}</p>
           <h2>{file.name}</h2>
         </div>
         <span className="file-preview__size">{file.size}</span>
@@ -240,12 +242,12 @@ export function FilePreview({ source, onClose }: FilePreviewProps) {
 
       <div className="file-preview__body">
         {status === "loading" ? (
-          <div className="file-preview__loading"><span className="spinner" /><p>正在打开文件…</p></div>
+          <div className="file-preview__loading"><span className="spinner" /><p>{t("正在打开文件…")}</p></div>
         ) : null}
         {status === "error" ? (
           <div className="file-preview__error">
             <span className="file-preview__error-icon"><Icon name="file" /></span>
-            <h3>暂时打不开这个文件</h3>
+            <h3>{t("暂时打不开这个文件")}</h3>
             <p>{error}</p>
           </div>
         ) : null}

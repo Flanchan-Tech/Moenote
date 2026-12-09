@@ -59,7 +59,7 @@ pnpm start
 - 主题：看板娘 / 夜樱 / 晨雾 / 自定义；四张图分别对应侧滑栏、笔记 / 文件 / 设置、主页 / 收藏、日程 / 同步
 - 一言：Hitokoto 接口，失败自动回退本地句子
 - PWA：manifest、图标、生产环境 service worker
-- **Android 独立版**：`android-shell/build/moenote-1.4.6-debug.apk`（versionCode 17 / versionName 1.4.6），静态 Web 资源打包进 APK；真实沉浸式系统状态栏、局域网 UDP 自动发现 + TCP 直连、App 内蓝牙 RFCOMM 直连；1.4.5 一言 / 个人签名；1.4.6 日程天气接真实数据。详见 [android-shell/README.md](../android-shell/README.md)
+- **Android 独立版**：`android-shell/build/moenote-1.4.7-debug.apk`（versionCode 18 / versionName 1.4.7），静态 Web 资源打包进 APK；真实沉浸式系统状态栏、局域网 UDP 自动发现 + TCP 直连、App 内蓝牙 RFCOMM 直连；1.4.6 日程天气接真实数据；1.4.7 简体中文 / English / 日本語三语界面。详见 [android-shell/README.md](../android-shell/README.md)
 
 ## 局域网同步
 
@@ -94,7 +94,7 @@ localStorage["moenote.app.v1"]
 - 首页 / 收藏 / 笔记 / 编辑器基本在 3% 以内；日程、文件、同步、设置约 3–5%，主要来自真实时间、状态栏、少量真实数据与响应式细节。
 - 提醒页为了保证「可以新建提醒」，在页头加了一个新建按钮，设计稿没有这个入口。
 - 手机状态栏时间是真实时间；设计稿固定为 9:41。
-- 英文界面尚未实现（English 按钮禁用）；提醒事项目前只有 App 内便签，未接入系统通知；旧版 `.doc` 可导入但暂不支持直接预览；PDF 预览最多前 24 页，EPUB 只解析章节文本。
+- 三语界面已覆盖主要页面；同步页个别底层诊断文案仍可能保留中文。提醒事项目前只有 App 内便签，未接入系统通知；旧版 `.doc` 可导入但暂不支持直接预览；PDF 预览最多前 24 页，EPUB 只解析章节文本。
 - 真正的云端账号同步不在当前范围内；局域网 / 蓝牙同步为本地点对点。
 - 局域网房间是内存房间，服务重启后需重新创建；跨公网使用时需要把 Next.js 服务部署到可访问的服务器。
 

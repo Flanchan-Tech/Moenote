@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { FilePreview } from "@/components/FilePreview";
 import { DeleteFileDialog } from "@/components/DeleteFileDialog";
 import { deleteFileBlob, getFileBlob, putFileBlob } from "@/lib/fileStore";
+import { useI18n } from "@/lib/useI18n";
 import { useStorageUsage } from "@/lib/useStorage";
 import { formatBytes, parseSize } from "@/lib/utils";
 import type { FileItem, FileKind } from "@/lib/types";
@@ -41,6 +42,7 @@ function isSupported(name: string) {
 
 export default function FilesPage() {
   const { state, addFile, deleteFile, toast } = useStore();
+  const { t } = useI18n();
   const [filter, setFilter] = useState<"all" | "documents" | "ebooks" | "images">("all");
   const [previewSource, setPreviewSource] = useState<{ file: FileItem; blob?: Blob; dataUrl?: string } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FileItem | null>(null);
@@ -75,13 +77,13 @@ export default function FilesPage() {
   const used = total ? Math.max(total - (storage?.free || 0), 0) : storage?.app || 0;
   const appBytes = storage ? storage.app + (native ? storage.apk : 0) : fileBytes + noteBytes;
   const percent = total ? Math.min(100, (used / total) * 100) : 0;
-  const storageLabel = !storage ? "正在读取存储…" : native ? "PHONE STORAGE" : "APP STORAGE";
+  const storageLabel = !storage ? t("正在读取存储…") : native ? "PHONE STORAGE" : "APP STORAGE";
 
   const handleImport = async (fileList: FileList | null) => {
     if (!fileList?.length) return;
     for (const file of Array.from(fileList)) {
       if (!isSupported(file.name)) {
-        toast(`暂不支持打开该文件：${file.name}`, "danger");
+        toast(t("暂不支持打开该文件：{name}", { name: file.name }), "danger");
         continue;
       }
       const id = addFile({
@@ -93,10 +95,10 @@ export default function FilesPage() {
       });
       try {
         await putFileBlob(id, file);
-        toast(`已导入 ${file.name}`, "success");
+        toast(t("已导入 {name}", { name: file.name }), "success");
       } catch (reason) {
         deleteFile(id);
-        toast(reason instanceof Error ? reason.message : "文件保存失败", "danger");
+        toast(reason instanceof Error ? reason.message : t("文件保存失败"), "danger");
       }
     }
     refreshStorage();
@@ -113,7 +115,7 @@ export default function FilesPage() {
     }
     deleteFile(file.id);
     refreshStorage();
-    toast("已从萌记删除，手机源文件未受影响", "success");
+    toast(t("已从萌记删除，手机源文件未受影响"), "success");
   };
 
   const openFile = async (file: FileItem) => {
@@ -124,12 +126,12 @@ export default function FilesPage() {
     try {
       const blob = await getFileBlob(file.id);
       if (!blob) {
-        toast(`「${file.name}」是示例文件，导入真实文件后可以打开`, "info");
+        toast(t("「{name}」是示例文件，导入真实文件后可以打开", { name: file.name }), "info");
         return;
       }
       setPreviewSource({ file, blob });
     } catch (reason) {
-      toast(reason instanceof Error ? reason.message : "文件读取失败", "danger");
+      toast(reason instanceof Error ? reason.message : t("文件读取失败"), "danger");
     }
   };
 
@@ -139,35 +141,39 @@ export default function FilesPage() {
         <div className="files-head">
           <div className="page-head">
             <p className="page-kicker">LITTLE ARCHIVE</p>
-            <h1 className="page-title">文件</h1>
-            <p className="page-sub">导出的笔记、图片和文档，都收在这里。</p>
+            <h1 className="page-title">{t("文件")}</h1>
+            <p className="page-sub">{t("导出的笔记、图片和文档，都收在这里。")}</p>
           </div>
-          <button className="files-import" type="button" onClick={() => inputRef.current?.click()} aria-label="导入文件">
+          <button className="files-import" type="button" onClick={() => inputRef.current?.click()} aria-label={t("导入文件")}>
             <Icon name="upload" />
           </button>
         </div>
 
-        <section className="storage-card" aria-label="手机存储空间">
+        <section className="storage-card" aria-label={t("手机存储空间")}>
           <div
             className="storage-ring"
             style={{ "--storage-percent": `${percent}%` } as React.CSSProperties}
           >
-            <div className="storage-ring__text"><strong>{Math.round(percent)}%</strong><span>已用空间</span></div>
+            <div className="storage-ring__text"><strong>{Math.round(percent)}%</strong><span>{t("已用空间")}</span></div>
           </div>
           <div className="storage-info">
             <p className="storage-info__label">{storageLabel}</p>
             <p className="storage-info__value">
-              {storage ? formatBytes(used) : "—"} <small>/ {total ? formatBytes(total) : "读取中"}</small>
+              {storage ? formatBytes(used) : "—"} <small>/ {total ? formatBytes(total) : t("读取中")}</small>
             </p>
             <div className="storage-info__bar" aria-hidden="true"><i style={{ width: `${percent}%` }} /></div>
             <p className="storage-info__breakdown">
-              萌记 {formatBytes(appBytes)} · 文件 {formatBytes(fileBytes)} · 笔记 {formatBytes(noteBytes)}
+              {t("萌记 {app} · 文件 {files} · 笔记 {notes}", {
+                app: formatBytes(appBytes),
+                files: formatBytes(fileBytes),
+                notes: formatBytes(noteBytes),
+              })}
             </p>
           </div>
         </section>
 
         <div className="section-head">
-          <h2 className="section-title">全部文件</h2>
+          <h2 className="section-title">{t("全部文件")}</h2>
           <span className="section-note">{files.length} FILES</span>
         </div>
 
@@ -179,15 +185,15 @@ export default function FilesPage() {
             { id: "images" as const, label: "图片" },
           ].map((item) => (
             <button className={`chip${filter === item.id ? " is-active" : ""}`} type="button" key={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>
-              {item.label}
+              {t(item.label)}
             </button>
           ))}
         </div>
 
         <div className="section-head" style={{ marginTop: 12 }}>
-          <span className="section-note">文档 · 电子书 · 图片</span>
+          <span className="section-note">{t("文档 · 电子书 · 图片")}</span>
         </div>
-        <p className="file-manage-hint">点垃圾桶只会删除萌记里的副本，手机源文件不受影响。</p>
+        <p className="file-manage-hint">{t("点垃圾桶只会删除萌记里的副本，手机源文件不受影响。")}</p>
 
         <div className="file-list">
           {files.map((file) => {
@@ -219,7 +225,7 @@ export default function FilesPage() {
                   <button
                     className="file-card__delete"
                     type="button"
-                    aria-label={`从萌记删除 ${file.name}`}
+                    aria-label={t("从萌记删除 {name}", { name: file.name })}
                     onClick={(event) => {
                       event.stopPropagation();
                       setDeleteTarget(file);
@@ -236,11 +242,11 @@ export default function FilesPage() {
 
         {!files.length ? (
           <div className="empty-state file-empty">
-            <img className="empty-state__art" src="/assets/mascot.svg" alt="趴在笔记本上打盹的小猫" />
-            <h2 className="empty-state__title">这里还没有文件</h2>
-            <p className="empty-state__desc">导出一篇笔记，或从手机里导入图片、文档和电子书。</p>
+            <img className="empty-state__art" src="/assets/mascot.svg" alt={t("趴在笔记本上打盹的小猫")} />
+            <h2 className="empty-state__title">{t("这里还没有文件")}</h2>
+            <p className="empty-state__desc">{t("导出一篇笔记，或从手机里导入图片、文档和电子书。")}</p>
             <button className="btn btn-primary" type="button" onClick={() => inputRef.current?.click()}>
-              <Icon name="upload" /><span>导入文件</span>
+              <Icon name="upload" /><span>{t("导入文件")}</span>
             </button>
           </div>
         ) : null}

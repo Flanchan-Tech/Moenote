@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { useStore } from "@/lib/store";
+import { useI18n } from "@/lib/useI18n";
 import { makeSyncPayload, normalizePayload, payloadHash } from "@/lib/sync";
 import { formatNumber } from "@/lib/utils";
 
@@ -42,6 +43,7 @@ declare global {
 
 export function NativeBluetoothPanel() {
   const { state, mergeRemotePayload, toast } = useStore();
+  const { t, tag } = useI18n();
   const [available, setAvailable] = useState(false);
   const [status, setStatus] = useState<BtStatus>("idle");
   const [hosting, setHosting] = useState(false);
@@ -57,7 +59,7 @@ export function NativeBluetoothPanel() {
   const lastRemote = useRef("");
   const handlerRef = useRef<(raw: string) => void>(() => {});
 
-  const deviceName = state.sync.lan.deviceName || "萌记 Android";
+  const deviceName = state.sync.lan.deviceName || t("萌记 Android");
   const connected = status === "connected";
   const deviceCount = connected ? peers.length + 1 : 0;
   const localHash = useMemo(
@@ -250,14 +252,14 @@ export function NativeBluetoothPanel() {
         <div>
           <p className="lan-kicker">BLUETOOTH DIRECT</p>
           <h2 className="sync-panel__title">
-            {connected ? `蓝牙已连接 ${deviceCount} 台设备` : status === "hosting" ? "等待另一台手机连接" : "蓝牙直连"}
+            {connected ? t("蓝牙已连接 {n} 台设备", { n: deviceCount }) : status === "hosting" ? t("等待另一台手机连接") : t("蓝牙直连")}
           </h2>
           <p className="sync-panel__sub">
             {connected
               ? hosting
-                ? "本机作为蓝牙主机，不经过服务器。"
-                : `已连接 ${hostName}，不经过服务器。`
-              : "两台手机先在系统蓝牙里配对，再在 App 内选择对方；第一次使用会申请蓝牙权限。"}
+                ? t("本机作为蓝牙主机，不经过服务器。")
+                : t("已连接 {host}，不经过服务器。", { host: hostName })
+              : t("两台手机先在系统蓝牙里配对，再在 App 内选择对方；第一次使用会申请蓝牙权限。")}
           </p>
         </div>
         <span className="ble-icon"><Icon name="bluetooth" /></span>
@@ -269,16 +271,16 @@ export function NativeBluetoothPanel() {
         <>
           <div className="sync-hero__actions bt-actions">
             <button className="btn btn-primary" type="button" onClick={syncNow}>
-              <Icon name="sync" /><span>立即同步</span>
+              <Icon name="sync" /><span>{t("立即同步")}</span>
             </button>
             <button className="btn btn-ghost" type="button" onClick={leave}>
-              <Icon name="x" /><span>断开连接</span>
+              <Icon name="x" /><span>{t("断开连接")}</span>
             </button>
           </div>
           <div className="sync-hero__auto bt-auto">
             <span className="sync-hero__auto-text">
-              <strong>自动同步</strong>
-              <span>{autoSync ? "笔记变化后自动推送" : "只在本机保留，手动同步"}</span>
+              <strong>{t("自动同步")}</strong>
+              <span>{t(autoSync ? "笔记变化后自动推送" : "只在本机保留，手动同步")}</span>
             </span>
             <label className="switch">
               <input type="checkbox" checked={autoSync} onChange={(event) => setAutoSync(event.target.checked)} />
@@ -288,11 +290,11 @@ export function NativeBluetoothPanel() {
           <div className="sync-stats bt-stats">
             <div className="sync-stat">
               <span className="sync-stat__icon"><Icon name="notes" /></span>
-              <span className="sync-stat__text"><strong>{formatNumber(state.notes.length)}</strong><span>本机笔记</span></span>
+              <span className="sync-stat__text"><strong>{formatNumber(state.notes.length)}</strong><span>{t("本机笔记")}</span></span>
             </div>
             <div className="sync-stat">
               <span className="sync-stat__icon"><Icon name="devices" /></span>
-              <span className="sync-stat__text"><strong>{formatNumber(deviceCount)}</strong><span>在线设备</span></span>
+              <span className="sync-stat__text"><strong>{formatNumber(deviceCount)}</strong><span>{t("在线设备")}</span></span>
             </div>
           </div>
           <div className="device-list">
@@ -303,25 +305,25 @@ export function NativeBluetoothPanel() {
                 </span>
                 <span className="device-row__info">
                   <span className="device-row__name">{device.name}</span>
-                  <span className="device-row__meta">蓝牙 RFCOMM · 手机直连</span>
+                  <span className="device-row__meta">{t("蓝牙 RFCOMM · 手机直连")}</span>
                 </span>
                 <span className={`device-row__badge${device.self ? "" : " device-row__badge--paired"}`}>
-                  {device.self ? "本机" : "已连接"}
+                  {t(device.self ? "本机" : "已连接")}
                 </span>
               </div>
             ))}
           </div>
-          {lastSync ? <p className="lan-hint">上次同步：{new Date(lastSync).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}</p> : null}
+          {lastSync ? <p className="lan-hint">{t("上次同步：")}{new Date(lastSync).toLocaleTimeString(tag, { hour: "2-digit", minute: "2-digit" })}</p> : null}
         </>
       ) : (
         <>
           {status === "hosting" ? (
             <div className="bt-host-state">
-              <span className="sync-hero__status"><i /><span>等待连接</span></span>
+              <span className="sync-hero__status"><i /><span>{t("等待连接")}</span></span>
               <p className="lan-hint">另一台手机已经和本机配对后，在它的蓝牙页里选择「{hostName || deviceName}」。</p>
               <div className="lan-actions">
                 <button className="btn btn-ghost" type="button" onClick={leave}>
-                  <Icon name="x" /><span>关闭蓝牙房间</span>
+                  <Icon name="x" /><span>{t("关闭蓝牙房间")}</span>
                 </button>
               </div>
             </div>
@@ -329,16 +331,16 @@ export function NativeBluetoothPanel() {
             <>
               <div className="bt-actions">
                 <button className="btn btn-primary" type="button" onClick={startHost} disabled={status === "connecting"}>
-                  <Icon name="plus" /><span>作为主机等待</span>
+                  <Icon name="plus" /><span>{t("作为主机等待")}</span>
                 </button>
                 <button className="btn btn-soft" type="button" onClick={() => window.MoenoteBluetooth?.openSettings?.()}>
-                  <Icon name="bluetooth" /><span>系统蓝牙设置</span>
+                  <Icon name="bluetooth" /><span>{t("系统蓝牙设置")}</span>
                 </button>
               </div>
               <div className="bt-pair-head">
-                <span>已配对手机</span>
+                <span>{t("已配对手机")}</span>
                 <button className="btn btn-ghost btn--sm" type="button" onClick={() => window.MoenoteBluetooth?.listDevices?.()}>
-                  <Icon name="refresh" /><span>刷新</span>
+                  <Icon name="refresh" /><span>{t("刷新")}</span>
                 </button>
               </div>
               {devices.length ? (
@@ -359,7 +361,7 @@ export function NativeBluetoothPanel() {
                         <span className="device-row__meta">{device.address}</span>
                       </span>
                       <span className="device-row__badge device-row__badge--paired">
-                        {status === "connecting" && hostName === device.name ? "连接中" : "连接"}
+                        {t(status === "connecting" && hostName === device.name ? "连接中" : "连接")}
                       </span>
                     </button>
                   ))}

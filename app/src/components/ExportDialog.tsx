@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import type { Note } from "@/lib/types";
 import { useStore } from "@/lib/store";
+import { useI18n } from "@/lib/useI18n";
 import { stripHtml, wordCount } from "@/lib/utils";
 import { buildDocx } from "@/lib/docx";
 import { Icon } from "./Icon";
@@ -51,6 +52,7 @@ function markdownFor(note: Note) {
 
 export function ExportDialog({ note, onClose }: { note: Note; onClose: () => void }) {
   const { state, toast } = useStore();
+  const { t } = useI18n();
   const [name, setName] = useState(note.title);
   const [format, setFormat] = useState<Format>("md");
   const words = useMemo(() => wordCount(note.content), [note.content]);
@@ -63,8 +65,8 @@ export function ExportDialog({ note, onClose }: { note: Note; onClose: () => voi
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const location = state.settings.exportLocation === "documents" ? "文档 / Moenote" : "下载文件夹";
-  const safeName = (name || note.title || "笔记").replace(/[\\/:*?"<>|]/g, "-").trim();
+  const location = t(state.settings.exportLocation === "documents" ? "文档 / Moenote" : "下载文件夹");
+  const safeName = (name || note.title || t("笔记")).replace(/[\\/:*?"<>|]/g, "-").trim();
 
   const handleExport = () => {
     if (format === "md") {
@@ -76,7 +78,7 @@ export function ExportDialog({ note, onClose }: { note: Note; onClose: () => voi
     } else {
       const popup = window.open("", "_blank");
       if (!popup) {
-        toast("浏览器拦截了打印窗口，请允许弹窗后重试", "danger");
+        toast(t("浏览器拦截了打印窗口，请允许弹窗后重试"), "danger");
         return;
       }
       popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${safeName}</title><style>body{font-family:-apple-system,"Microsoft YaHei",sans-serif;line-height:1.85;color:#2f3533;max-width:720px;margin:56px auto;padding:0 28px}h1{font-size:28px;margin-bottom:28px}blockquote{border-left:3px solid #2e8b7e;margin:22px 0;padding:4px 18px;color:#45504c;background:#f7f4ee}ul,ol{padding-left:24px}img{max-width:100%}</style></head><body><h1>${safeName}</h1>${note.content}</body></html>`);
@@ -84,7 +86,7 @@ export function ExportDialog({ note, onClose }: { note: Note; onClose: () => voi
       popup.focus();
       window.setTimeout(() => popup.print(), 300);
     }
-    toast(`「${safeName}」已导出`, "success");
+    toast(t("「{name}」已导出", { name: safeName }), "success");
     onClose();
   };
 
@@ -102,20 +104,20 @@ export function ExportDialog({ note, onClose }: { note: Note; onClose: () => voi
         <div className="sheet__handle" />
         <div className="row row--between" style={{ alignItems: "flex-start" }}>
           <div>
-            <h2 className="sheet__title" id="export-title">导出笔记</h2>
-            <p className="sheet__sub">选择文件名和格式，把这段心情带走。</p>
+            <h2 className="sheet__title" id="export-title">{t("导出笔记")}</h2>
+            <p className="sheet__sub">{t("选择文件名和格式，把这段心情带走。")}</p>
           </div>
-          <button className="dialog__close" type="button" onClick={onClose} aria-label="关闭">
+          <button className="dialog__close" type="button" onClick={onClose} aria-label={t("关闭")}>
             <Icon name="x" className="icon--sm" />
           </button>
         </div>
         <div className="field" style={{ marginTop: 16 }}>
-          <label htmlFor="export-name">导出名称</label>
+          <label htmlFor="export-name">{t("导出名称")}</label>
           <input className="input" id="export-name" type="text" maxLength={60} value={name} onChange={(event) => setName(event.target.value)} />
         </div>
         <div className="field">
-          <span className="field-label">导出格式</span>
-          <div className="export-formats" role="group" aria-label="导出格式">
+          <span className="field-label">{t("导出格式")}</span>
+          <div className="export-formats" role="group" aria-label={t("导出格式")}>
             {formats.map((item) => (
               <button
                 className="format-btn"
@@ -126,7 +128,7 @@ export function ExportDialog({ note, onClose }: { note: Note; onClose: () => voi
                 onClick={() => setFormat(item.id)}
               >
                 <span className="format-btn__badge">{item.badge}</span>
-                <span className="format-btn__text"><strong>{item.title}</strong><small>{item.desc}</small></span>
+                <span className="format-btn__text"><strong>{t(item.title)}</strong><small>{t(item.desc)}</small></span>
               </button>
             ))}
           </div>
@@ -135,14 +137,14 @@ export function ExportDialog({ note, onClose }: { note: Note; onClose: () => voi
           <Icon name="folder" className="icon--sm" />
           <span>{location}</span>
           <span style={{ marginLeft: "auto", color: "var(--muted)" }}>
-            {format === "pdf" ? "会打开打印窗口，选择“存储为 PDF”即可。" : `${words} 字 · 仅导出当前笔记`}
+            {format === "pdf" ? t("会打开打印窗口，选择“存储为 PDF”即可。") : t("{n} 字 · 仅导出当前笔记", { n: words })}
           </span>
         </div>
         <div className="export-sheet__actions">
-          <button className="btn btn-ghost" type="button" onClick={onClose}>取消</button>
+          <button className="btn btn-ghost" type="button" onClick={onClose}>{t("取消")}</button>
           <button className="btn btn-primary" type="button" onClick={handleExport}>
             <Icon name="download" />
-            <span>开始导出</span>
+            <span>{t("开始导出")}</span>
           </button>
         </div>
       </section>

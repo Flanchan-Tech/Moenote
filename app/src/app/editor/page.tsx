@@ -3,6 +3,7 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useStore } from "@/lib/store";
+import { useI18n } from "@/lib/useI18n";
 import { Icon } from "@/components/Icon";
 import { stripHtml, wordCount } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ function EditorScreen() {
   const params = useSearchParams();
   const id = params.get("id") || "";
   const { state, saveNote, toast } = useStore();
+  const { t, tag } = useI18n();
   const note = id ? state.notes.find((item) => item.id === id) : undefined;
   const [title, setTitle] = useState(note?.title || "");
   const [content, setContent] = useState(note?.content || "");
@@ -35,8 +37,8 @@ function EditorScreen() {
   }, [note?.id]);
 
   useEffect(() => {
-    document.title = `${note ? "编辑笔记" : "新笔记"} · 萌记 Moenote`;
-  }, [note]);
+    document.title = `${t(note ? "编辑笔记" : "新笔记")} · ${t("萌记")} Moenote`;
+  }, [note, t]);
 
   const count = useMemo(() => wordCount(content), [content]);
 
@@ -106,7 +108,7 @@ function EditorScreen() {
     <>
       <main className="app-main editor-main">
         <div className="editor-bar">
-          <button className="editor-back" type="button" onClick={() => router.push("/")} aria-label="返回">
+          <button className="editor-back" type="button" onClick={() => { if (window.history.length > 1) router.back(); else router.push("/"); }} aria-label={t("返回")}>
             <Icon name="arrow-left" />
           </button>
           <div className="editor-title-wrap">
@@ -115,8 +117,8 @@ function EditorScreen() {
               id="note-title"
               type="text"
               maxLength={80}
-              placeholder="给这篇笔记起个名字…"
-              aria-label="笔记标题"
+              placeholder={t("给这篇笔记起个名字…")}
+              aria-label={t("笔记标题")}
               autoComplete="off"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
@@ -124,15 +126,15 @@ function EditorScreen() {
           </div>
           <button className="btn btn-primary editor-save" type="button" onClick={handleSave} disabled={saving}>
             <Icon name="save" className="icon--sm" />
-            <span>{saving ? "保存中" : "保存"}</span>
+            <span>{t(saving ? "保存中" : "保存")}</span>
           </button>
         </div>
 
         <div className="editor-meta">
-          <span>{new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" })}</span>
+          <span>{new Date().toLocaleDateString(tag, { year: "numeric", month: "long", day: "numeric" })}</span>
           <span className="dot" />
-          <span>{count} 字</span>
-          <span className="editor-meta__local"><Icon name="lock" /><span>仅保存在本机</span></span>
+          <span>{t("{n} 字", { n: count })}</span>
+          <span className="editor-meta__local"><Icon name="lock" /><span>{t("仅保存在本机")}</span></span>
         </div>
 
         <div className="editor-paper-wrap">
@@ -144,8 +146,8 @@ function EditorScreen() {
             contentEditable
             role="textbox"
             aria-multiline="true"
-            aria-label="在这里写下此刻的心情…"
-            data-placeholder="在这里写下此刻的心情…"
+            aria-label={t("在这里写下此刻的心情…")}
+            data-placeholder={t("在这里写下此刻的心情…")}
             spellCheck={false}
             onInput={syncContent}
           />
@@ -153,21 +155,21 @@ function EditorScreen() {
 
         <p className="editor-tip">
           <Icon name="sparkles" />
-          <span>支持粗体、颜色、对齐、列表、引用、代码块与图片</span>
+          <span>{t("支持粗体、颜色、对齐、列表、引用、代码块与图片")}</span>
         </p>
       </main>
 
-      <div className="format-dock" role="toolbar" aria-label="文字格式">
+      <div className="format-dock" role="toolbar" aria-label={t("文字格式")}>
         <div className="format-row">
           <select
             className="format-select format-select--font"
-            aria-label="字体"
+            aria-label={t("字体")}
             onChange={(event) => exec("fontName", event.target.value)}
             defaultValue=""
           >
-            {FONT_OPTIONS.map((font) => <option value={font.value} key={font.label}>{font.label}</option>)}
+            {FONT_OPTIONS.map((font) => <option value={font.value} key={font.label}>{t(font.label)}</option>)}
           </select>
-          <select className="format-select format-select--size" aria-label="字号" defaultValue="4" onChange={(event) => exec("fontSize", event.target.value)}>
+          <select className="format-select format-select--size" aria-label={t("字号")} defaultValue="4" onChange={(event) => exec("fontSize", event.target.value)}>
             <option value="2">14</option>
             <option value="3">16</option>
             <option value="4">18</option>
@@ -175,59 +177,59 @@ function EditorScreen() {
             <option value="6">28</option>
           </select>
           <span className="fmt-sep" aria-hidden="true" />
-          {fmtButton("bold", "bold", "加粗")}
-          {fmtButton("italic", "italic", "斜体")}
-          {fmtButton("underline", "underline", "下划线")}
-          {fmtButton("strikeThrough", "strike", "删除线")}
+          {fmtButton("bold", "bold", t("加粗"))}
+          {fmtButton("italic", "italic", t("斜体"))}
+          {fmtButton("underline", "underline", t("下划线"))}
+          {fmtButton("strikeThrough", "strike", t("删除线"))}
         </div>
 
         <div className="format-row">
-          <label className="fmt-color" title="文字颜色" style={{ ["--swatch" as string]: "#2e8b7e" }}>
+          <label className="fmt-color" title={t("文字颜色")} style={{ ["--swatch" as string]: "#2e8b7e" }}>
             <Icon name="palette" />
-            <input type="color" defaultValue="#2e8b7e" aria-label="文字颜色" onChange={(event) => exec("foreColor", event.target.value)} />
+            <input type="color" defaultValue="#2e8b7e" aria-label={t("文字颜色")} onChange={(event) => exec("foreColor", event.target.value)} />
           </label>
-          <label className="fmt-color" title="高亮颜色" style={{ ["--swatch" as string]: "#ffdf88" }}>
+          <label className="fmt-color" title={t("高亮颜色")} style={{ ["--swatch" as string]: "#ffdf88" }}>
             <Icon name="highlight" />
-            <input type="color" defaultValue="#ffdf88" aria-label="高亮颜色" onChange={(event) => exec("hiliteColor", event.target.value)} />
+            <input type="color" defaultValue="#ffdf88" aria-label={t("高亮颜色")} onChange={(event) => exec("hiliteColor", event.target.value)} />
           </label>
           <span className="fmt-sep" aria-hidden="true" />
-          {fmtButton("justifyLeft", "align-left", "左对齐")}
-          {fmtButton("justifyCenter", "align-center", "居中")}
-          {fmtButton("justifyRight", "align-right", "右对齐")}
-          {fmtButton("justifyFull", "align-left", "两端对齐")}
+          {fmtButton("justifyLeft", "align-left", t("左对齐"))}
+          {fmtButton("justifyCenter", "align-center", t("居中"))}
+          {fmtButton("justifyRight", "align-right", t("右对齐"))}
+          {fmtButton("justifyFull", "align-left", t("两端对齐"))}
           <span className="fmt-sep" aria-hidden="true" />
-          {fmtButton("insertUnorderedList", "list-ul", "项目符号")}
-          {fmtButton("insertOrderedList", "list-ol", "编号列表")}
-          <button className="fmt-btn" type="button" title="引用" aria-label="引用" onMouseDown={(e) => e.preventDefault()} onClick={() => block("blockquote")}><Icon name="quote" /></button>
-          <button className="fmt-btn" type="button" title="代码块" aria-label="代码块" onMouseDown={(e) => e.preventDefault()} onClick={() => block("pre")}><Icon name="code" /></button>
-          <button className="fmt-btn" type="button" title="小标题" aria-label="小标题" onMouseDown={(e) => e.preventDefault()} onClick={() => block("h2")}><span className="fmt-btn--text">H</span></button>
+          {fmtButton("insertUnorderedList", "list-ul", t("项目符号"))}
+          {fmtButton("insertOrderedList", "list-ol", t("编号列表"))}
+          <button className="fmt-btn" type="button" title={t("引用")} aria-label={t("引用")} onMouseDown={(e) => e.preventDefault()} onClick={() => block("blockquote")}><Icon name="quote" /></button>
+          <button className="fmt-btn" type="button" title={t("代码块")} aria-label={t("代码块")} onMouseDown={(e) => e.preventDefault()} onClick={() => block("pre")}><Icon name="code" /></button>
+          <button className="fmt-btn" type="button" title={t("小标题")} aria-label={t("小标题")} onMouseDown={(e) => e.preventDefault()} onClick={() => block("h2")}><span className="fmt-btn--text">H</span></button>
           <span className="fmt-sep" aria-hidden="true" />
           <button
             className="fmt-btn"
             type="button"
-            title="插入链接"
-            aria-label="插入链接"
+            title={t("插入链接")}
+            aria-label={t("插入链接")}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
-              const url = window.prompt("链接地址");
+              const url = window.prompt(t("链接地址"));
               if (url) exec("createLink", url);
             }}
           >
             <Icon name="link" />
           </button>
-          <button className="fmt-btn" type="button" title="插入图片" aria-label="插入图片" onMouseDown={(e) => e.preventDefault()} onClick={() => imageInputRef.current?.click()}>
+          <button className="fmt-btn" type="button" title={t("插入图片")} aria-label={t("插入图片")} onMouseDown={(e) => e.preventDefault()} onClick={() => imageInputRef.current?.click()}>
             <Icon name="image" />
           </button>
           <span className="fmt-sep" aria-hidden="true" />
-          {fmtButton("superscript", "", "上标", "x²")}
-          {fmtButton("subscript", "", "下标", "x₂")}
-          {fmtButton("indent", "chevron-right", "增加缩进")}
-          {fmtButton("outdent", "chevron-left", "减少缩进")}
-          <button className="fmt-btn" type="button" title="分割线" aria-label="分割线" onMouseDown={(e) => e.preventDefault()} onClick={() => exec("insertHorizontalRule")}><span className="fmt-btn--text">—</span></button>
-          {fmtButton("removeFormat", "x", "清除格式")}
+          {fmtButton("superscript", "", t("上标"), "x²")}
+          {fmtButton("subscript", "", t("下标"), "x₂")}
+          {fmtButton("indent", "chevron-right", t("增加缩进"))}
+          {fmtButton("outdent", "chevron-left", t("减少缩进"))}
+          <button className="fmt-btn" type="button" title={t("分割线")} aria-label={t("分割线")} onMouseDown={(e) => e.preventDefault()} onClick={() => exec("insertHorizontalRule")}><span className="fmt-btn--text">—</span></button>
+          {fmtButton("removeFormat", "x", t("清除格式"))}
           <span className="fmt-sep" aria-hidden="true" />
-          {fmtButton("undo", "arrow-left", "撤销")}
-          {fmtButton("redo", "arrow-left", "重做")}
+          {fmtButton("undo", "arrow-left", t("撤销"))}
+          {fmtButton("redo", "arrow-left", t("重做"))}
         </div>
       </div>
 

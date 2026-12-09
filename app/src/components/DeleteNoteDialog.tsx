@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo } from "react";
 import type { Note } from "@/lib/types";
-import { formatShortDate, stripHtml, wordCount } from "@/lib/utils";
+import { useI18n } from "@/lib/useI18n";
+import { stripHtml, wordCount } from "@/lib/utils";
 import { Icon } from "./Icon";
 
 export function DeleteNoteDialog({
@@ -14,10 +15,11 @@ export function DeleteNoteDialog({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
+  const { t, shortDate } = useI18n();
   const excerpt = useMemo(() => {
     const text = stripHtml(note.content).replace(/\s+/g, " ").trim();
-    return text.length > 56 ? `${text.slice(0, 56)}…` : text || "这篇笔记还没有正文。";
-  }, [note.content]);
+    return text.length > 56 ? `${text.slice(0, 56)}…` : text || t("这篇笔记还没有正文。");
+  }, [note.content, t]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -34,30 +36,30 @@ export function DeleteNoteDialog({
         <div className="sheet__handle" />
         <div className="delete-sheet__head">
           <span className="delete-sheet__icon" aria-hidden="true"><Icon name="trash" /></span>
-          <button className="dialog__close" type="button" onClick={onCancel} aria-label="关闭">
+          <button className="dialog__close" type="button" onClick={onCancel} aria-label={t("关闭")}>
             <Icon name="x" className="icon--sm" />
           </button>
         </div>
-        <h2 className="sheet__title" id="delete-note-title">删除这篇笔记？</h2>
-        <p className="sheet__sub">删除后将无法恢复，确认要把它从萌记里拿走吗？</p>
+        <h2 className="sheet__title" id="delete-note-title">{t("删除这篇笔记？")}</h2>
+        <p className="sheet__sub">{t("删除后将无法恢复，确认要把它从萌记里拿走吗？")}</p>
 
         <div className="delete-note">
           <span className="delete-note__tape" aria-hidden="true" />
-          <p className="delete-note__kicker">即将删除</p>
-          <h3 className="delete-note__title">{note.title || "无标题笔记"}</h3>
+          <p className="delete-note__kicker">{t("即将删除")}</p>
+          <h3 className="delete-note__title">{note.title || t("无标题笔记")}</h3>
           <p className="delete-note__excerpt">{excerpt}</p>
           <p className="delete-note__meta">
-            {formatShortDate(note.date)} · {wordCount(note.content)} 字
+            {shortDate(note.date)} · {t("{n} 字", { n: wordCount(note.content) })}
           </p>
         </div>
 
         <div className="delete-sheet__actions">
           <button className="btn btn-ghost" type="button" onClick={onCancel}>
-            <span>再想想</span>
+            <span>{t("再想想")}</span>
           </button>
           <button className="btn btn-danger" type="button" onClick={onConfirm}>
             <Icon name="trash" />
-            <span>删除笔记</span>
+            <span>{t("删除笔记")}</span>
           </button>
         </div>
       </section>

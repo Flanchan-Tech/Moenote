@@ -3,6 +3,7 @@ export type ThemeMode = "light" | "dark";
 export type Accent = "teal" | "sakura" | "sky" | "matcha" | "yuzu" | "lavender" | "custom";
 export type Scene = "dawn" | "dusk" | "night" | "sea";
 export type ThemeSlot = "drawer" | "writing" | "main" | "utility";
+export type Locale = "zh" | "en" | "ja";
 export type WeatherProvider = "open-meteo" | "wttr" | "openweather" | "qweather";
 
 export interface Note {
@@ -96,7 +97,7 @@ export interface Settings {
   name: string;
   signature: string;
   avatar: string;
-  locale: "zh" | "en";
+  locale: Locale;
   accent: Accent;
   customAccent: string;
   themeVersion: number;

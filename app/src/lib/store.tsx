@@ -15,6 +15,7 @@ import type {
   ToastItem,
 } from "./types";
 import { makeSyncPayload, mergePayloads } from "./sync";
+import { translate } from "./i18n";
 import {
   STORAGE_KEY,
   applyCustomAccent,
@@ -136,6 +137,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [overviewOpen, setOverviewOpen] = useState(false);
   const timers = useRef<number[]>([]);
+  const localeRef = useRef(state.settings.locale);
+
+  useEffect(() => {
+    localeRef.current = state.settings.locale;
+  }, [state.settings.locale]);
 
   useEffect(() => {
     try {
@@ -179,7 +185,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         root.style.removeProperty(name)
       );
     }
-    root.lang = s.locale === "en" ? "en" : "zh-CN";
+    root.lang = s.locale === "en" ? "en" : s.locale === "ja" ? "ja" : "zh-CN";
     document.body.dataset.theme = dark ? "dark" : "light";
     const nativeBridge = (window as unknown as {
       MoenoteNative?: { setDarkMode?: (dark: boolean) => void };
@@ -195,7 +201,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const toast = useCallback((message: string, tone: ToastItem["tone"] = "info") => {
     const id = uid("toast-");
-    setToasts((current) => [...current, { id, message, tone }]);
+    const localized = translate(localeRef.current, message);
+    setToasts((current) => [...current, { id, message: localized, tone }]);
     const timer = window.setTimeout(() => {
       setToasts((current) => current.filter((item) => item.id !== id));
       timers.current = timers.current.filter((item) => item !== timer);

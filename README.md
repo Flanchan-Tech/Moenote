@@ -1,6 +1,6 @@
 # 萌记 Moenote
 
-日系二次元 · 看板娘主题 · 磨玻璃 UI · 本地优先的笔记与备忘应用。当前版本 1.4.6。
+日系二次元 · 看板娘主题 · 磨玻璃 UI · 本地优先的笔记与备忘应用。当前版本 1.4.7。
 
 Moenote 由一个可交互的 Next.js Web App、9 屏高保真设计稿，以及一个独立 Android WebView 壳组成。数据默认只保存在本机，不依赖账号或云端。
 
@@ -17,6 +17,7 @@ Moenote 由一个可交互的 Next.js Web App、9 屏高保真设计稿，以及
 - **存储**：原生读取手机总空间与萌记占用，并拆分文件、笔记占用
 - **天气**：Open-Meteo、wttr.in、OpenWeatherMap、和风天气四种提供商；城市自由输入、手机定位、温度单位切换、缓存
 - **主题**：看板娘 / 夜樱 / 晨雾 / 自定义四张主题图；主题色、深色模式、磨玻璃强度、个人签名
+- **语言**：简体中文 / English / 日本語；主界面、对话框、空状态、日期和主要同步流程已接入，切换后立即生效并记住选择
 - **同步**：
   - Android 原生：同一 Wi-Fi 下 UDP 自动发现 + TCP 直连，以及 App 内蓝牙 RFCOMM 直连
   - Web / PWA：同一局域网里的萌记服务 + 6 位房间码；另有系统分享同步包兜底
@@ -25,6 +26,10 @@ Moenote 由一个可交互的 Next.js Web App、9 屏高保真设计稿，以及
 | 侧滑栏 | 个人资料 |
 | --- | --- |
 | ![侧滑栏](docs/screenshots/drawer.jpg) | ![个人资料](docs/screenshots/settings.jpg) |
+
+| English 首页 | 日本語 设置 |
+| --- | --- |
+| ![English home](docs/screenshots/home-en.png) | ![日本語 settings](docs/screenshots/settings-ja.png) |
 
 ## 目录
 
@@ -98,7 +103,7 @@ pnpm dev:lan
 
 ## 已知限制
 
-- **English 界面尚未实现**，设置里按钮暂时禁用
+- **English / 日本語 已覆盖主要界面**；同步页少数底层诊断提示仍可能保留中文
 - **提醒事项尚未接入系统通知**，目前只有 App 内便签与静音标记
 - 旧版 `.doc` 可以导入保存，但暂不支持直接预览，建议另存为 `.docx`
 - PDF 预览最多渲染前 24 页；EPUB 只解析章节文本，不渲染原始排版

@@ -4,16 +4,31 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useStore, useThemeImages } from "@/lib/store";
+import { useI18n } from "@/lib/useI18n";
 import { DEFAULT_SIGNATURE } from "@/lib/defaults";
+import type { Locale } from "@/lib/types";
 import { Icon } from "./Icon";
 
-const FALLBACK_QUOTES = [
-  { text: "今日も、小さな幸せを集めよう。", source: "萌记手帖" },
-  { text: "愿为西南风，长逝入君怀。", source: "曹植《明月上高楼》" },
-  { text: "天自撰我命，唤魂为逆，肆酒行，削竹横笛借音。", source: "《魔道祖师》" },
-  { text: "雨の日は、雨の音を聞く。", source: "萌记手帖" },
-  { text: "把日子过成一首很短的诗。", source: "萌记手帖" },
-];
+const QUOTE_FALLBACKS: Record<Locale, { text: string; source: string }[]> = {
+  zh: [
+    { text: "今日も、小さな幸せを集めよう。", source: "萌记手帖" },
+    { text: "愿为西南风，长逝入君怀。", source: "曹植《明月上高楼》" },
+    { text: "把日子过成一首很短的诗。", source: "萌记手帖" },
+    { text: "雨の日は、雨の音を聞く。", source: "萌记手帖" },
+  ],
+  en: [
+    { text: "Collect the small joys of today.", source: "Moenote Notes" },
+    { text: "Listen to the rain on a rainy day.", source: "Moenote Notes" },
+    { text: "Turn ordinary days into a short poem.", source: "Moenote Notes" },
+    { text: "A quiet page is still worth keeping.", source: "Moenote Notes" },
+  ],
+  ja: [
+    { text: "今日も、小さな幸せを集めよう。", source: "萌記手帖" },
+    { text: "雨の日は、雨の音を聞く。", source: "萌記手帖" },
+    { text: "日々を、短い詩のように。", source: "萌記手帖" },
+    { text: "何気ない一日も、やさしく残しておきたい。", source: "萌記手帖" },
+  ],
+};
 
 const NAV = [
   { href: "/", page: "notes", label: "笔记", icon: "notes" },
@@ -29,8 +44,10 @@ export function Drawer() {
   const standalone = process.env.NEXT_PUBLIC_STANDALONE === "true";
   const pathname = usePathname() || "/";
   const { state, drawerOpen, setDrawerOpen } = useStore();
+  const { t, locale } = useI18n();
+  const quotes = QUOTE_FALLBACKS[locale];
   const images = useThemeImages();
-  const [quote, setQuote] = useState(FALLBACK_QUOTES[0]);
+  const [quote, setQuote] = useState(QUOTE_FALLBACKS[locale][0]);
   const [loading, setLoading] = useState(false);
   const segment = pathname.replace(/^\/+|\/+$/g, "").split("/")[0];
   const activePage = segment === "" || segment === "index.html" || segment === "index"
@@ -48,7 +65,16 @@ export function Drawer() {
     });
   }, [activePage, pathname, drawerOpen]);
 
+  useEffect(() => {
+    setQuote(QUOTE_FALLBACKS[locale][0]);
+  }, [locale]);
+
   const loadQuote = useCallback(async () => {
+    if (locale !== "zh") {
+      setQuote(quotes[Math.floor(Math.random() * quotes.length)]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
       const controller = new AbortController();
@@ -68,15 +94,15 @@ export function Drawer() {
         throw new Error("empty quote");
       }
     } catch {
-      setQuote(FALLBACK_QUOTES[Math.floor(Math.random() * FALLBACK_QUOTES.length)]);
+      setQuote(quotes[Math.floor(Math.random() * quotes.length)]);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [locale, quotes]);
 
   const refreshQuote = () => {
-    const currentIndex = FALLBACK_QUOTES.findIndex((item) => item.text === quote.text);
-    const next = FALLBACK_QUOTES[(currentIndex + 1 + FALLBACK_QUOTES.length) % FALLBACK_QUOTES.length];
+    const currentIndex = quotes.findIndex((item) => item.text === quote.text);
+    const next = quotes[(currentIndex + 1 + quotes.length) % quotes.length];
     setQuote(next);
     void loadQuote();
   };
@@ -86,12 +112,15 @@ export function Drawer() {
   }, [drawerOpen, loadQuote]);
 
   const syncPending = new Date(state.sync.lastSync).getTime() < Date.now() - 60 * 60 * 1000;
+  const signature = state.settings.signature && state.settings.signature !== DEFAULT_SIGNATURE
+    ? state.settings.signature
+    : t(DEFAULT_SIGNATURE);
 
   return (
     <aside
       className={`drawer${drawerOpen ? " is-open" : ""}`}
       aria-hidden={!drawerOpen}
-      aria-label="侧滑栏"
+      aria-label={t("侧滑栏")}
       data-theme={state.settings.theme}
       data-preset={state.settings.themePreset}
     >
@@ -108,18 +137,18 @@ export function Drawer() {
 
         <div className="drawer__top">
           <p className="drawer__eyebrow">MOE NOTE · MENU</p>
-          <button className="drawer__close" type="button" onClick={() => setDrawerOpen(false)} aria-label="关闭侧滑栏">
+          <button className="drawer__close" type="button" onClick={() => setDrawerOpen(false)} aria-label={t("关闭侧滑栏")}>
             <Icon name="x" className="icon--sm" />
           </button>
         </div>
 
         <Link className="drawer__profile" href="/settings" onClick={() => setDrawerOpen(false)}>
           <span className="drawer__avatar-ring">
-            <img className="drawer__avatar" src={state.settings.avatar} alt={`${state.settings.name}的头像`} />
+            <img className="drawer__avatar" src={state.settings.avatar} alt={`${state.settings.name} ${t("头像")}`} />
           </span>
           <span className="drawer__identity">
             <strong className="drawer__name">{state.settings.name}</strong>
-            <span className="drawer__handle">{state.settings.signature || DEFAULT_SIGNATURE}</span>
+            <span className="drawer__handle">{signature}</span>
           </span>
           <span className="drawer__edit" aria-hidden="true"><Icon name="edit" className="icon--sm" /></span>
         </Link>
@@ -128,9 +157,9 @@ export function Drawer() {
           <div className="drawer__quote-head">
             <span className="drawer__quote-label">
               <Icon name="sparkles" className="icon--xs" />
-              <span>今日一言</span>
+              <span>{t("今日一言")}</span>
             </span>
-            <button className={`drawer__quote-refresh${loading ? " is-loading" : ""}`} type="button" onClick={refreshQuote} aria-label="换一句" disabled={loading}>
+            <button className={`drawer__quote-refresh${loading ? " is-loading" : ""}`} type="button" onClick={refreshQuote} aria-label={t("换一句")} disabled={loading}>
               <Icon name="refresh" className="icon--sm" />
             </button>
           </div>
@@ -138,7 +167,7 @@ export function Drawer() {
           <p className="drawer__quote-source">{quote.source.startsWith("—") ? quote.source : `— ${quote.source}`}</p>
         </div>
 
-        <nav className="drawer__nav" aria-label="主导航">
+        <nav className="drawer__nav" aria-label={t("主导航")}>
           {NAV.map((item) => (
             <Link
               className={`drawer__nav-item${activePage === item.page ? " is-active" : ""}`}
@@ -148,9 +177,9 @@ export function Drawer() {
               onClick={() => setDrawerOpen(false)}
             >
               <span className="drawer__nav-icon"><Icon name={item.icon} /></span>
-              <span className="drawer__nav-label">{item.page === "sync" && standalone ? "同步" : item.label}</span>
+              <span className="drawer__nav-label">{item.page === "sync" && standalone ? t("同步") : t(item.label)}</span>
               {item.page === "sync" ? (
-                <span className="drawer__nav-badge">{syncPending ? "待同步" : "已同步"}</span>
+                <span className="drawer__nav-badge">{t(syncPending ? "待同步" : "已同步")}</span>
               ) : (
                 <span className="drawer__nav-marker" aria-hidden="true" />
               )}
@@ -169,8 +198,8 @@ export function Drawer() {
               <circle cx="42" cy="35" r="2.4" fill="currentColor" opacity=".2" />
             </svg>
           </div>
-          <p className="drawer__motto">愿每次记录，都被温柔收藏。</p>
-          <p className="drawer__version">v1.4.6 · 2026 · made with ♥</p>
+          <p className="drawer__motto">{t("愿每次记录，都被温柔收藏。")}</p>
+          <p className="drawer__version">v1.4.7 · 2026 · made with ♥</p>
         </div>
       </div>
     </aside>

@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
+import { useI18n } from "@/lib/useI18n";
 import { Icon } from "@/components/Icon";
 import { NativeLanPanel } from "@/components/NativeLanPanel";
 import { NativeBluetoothPanel } from "@/components/NativeBluetoothPanel";
@@ -19,6 +20,7 @@ function isMobileDevice() {
 export default function SyncPage() {
   const standalone = process.env.NEXT_PUBLIC_STANDALONE === "true";
   const { state, hydrated, updateSyncLan, mergeRemotePayload, setSyncEnabled, toast } = useStore();
+  const { t } = useI18n();
   const lan = state.sync.lan;
   const [tab, setTab] = useState<Tab>("lan");
   const [codeInput, setCodeInput] = useState("");
@@ -259,20 +261,20 @@ export default function SyncPage() {
     <main className="app-main">
       <div className="page-head">
         <p className="page-kicker">NEARBY SYNC</p>
-        <h1 className="page-title">{standalone ? "同步" : "局域网同步"}</h1>
+        <h1 className="page-title">{t(standalone ? "同步" : "局域网同步")}</h1>
         <p className="page-sub">
           {standalone
-            ? "同一 Wi-Fi 下由手机直接交换笔记；也可以蓝牙 / 系统分享。"
-            : "同一 Wi-Fi 下直接交换笔记；也可以把同步包通过蓝牙分享给另一台手机。"}
+            ? t("同一 Wi-Fi 下由手机直接交换笔记；也可以蓝牙 / 系统分享。")
+            : t("同一 Wi-Fi 下直接交换笔记；也可以把同步包通过蓝牙分享给另一台手机。")}
         </p>
       </div>
 
-      <div className="lan-tabs segmented" role="tablist" aria-label="同步方式">
+      <div className="lan-tabs segmented" role="tablist" aria-label={t("同步方式")}>
         <button type="button" aria-pressed={tab === "lan"} onClick={() => setTab("lan")}>
-          <Icon name="wifi" className="icon--sm" /> 同一 Wi-Fi
+          <Icon name="wifi" className="icon--sm" /> {t("同一 Wi-Fi")}
         </button>
         <button type="button" aria-pressed={tab === "ble"} onClick={() => setTab("ble")}>
-          <Icon name="bluetooth" className="icon--sm" /> 蓝牙
+          <Icon name="bluetooth" className="icon--sm" /> {t("蓝牙")}
         </button>
       </div>
 

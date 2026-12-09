@@ -52,7 +52,7 @@ keytool -genkeypair -v -keystore release.keystore -alias moenote `
 - ...
 
 ### 已知限制
-- English UI 尚未实现
+- 三语界面已覆盖主要页面；同步页少量底层诊断仍可能为中文
 - 提醒事项尚未接入系统通知
 - 旧版 .doc 暂不支持预览
 - 蓝牙端到端仍需双机验证
@@ -71,7 +71,7 @@ keytool -genkeypair -v -keystore release.keystore -alias moenote `
 ```bash
 git init -b main
 git add .
-git commit -m "chore: prepare Moenote 1.4.6"
+git commit -m "feat: add English and Japanese localization for Moenote 1.4.7"
 git remote add origin <your-repository-url>
 git push -u origin main
 ```

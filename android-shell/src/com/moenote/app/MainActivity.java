@@ -485,7 +485,7 @@ public class MainActivity extends Activity {
             connection.setRequestMethod("GET");
             connection.setConnectTimeout(12000);
             connection.setReadTimeout(20000);
-            connection.setRequestProperty("User-Agent", "Moenote/1.4.6 (Android)");
+            connection.setRequestProperty("User-Agent", "Moenote/1.4.7 (Android)");
             connection.setRequestProperty("Accept", "application/json,text/plain,*/*");
             status = connection.getResponseCode();
             InputStream stream = status >= 400 ? connection.getErrorStream() : connection.getInputStream();

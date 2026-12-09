@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { useStore } from "@/lib/store";
+import { useI18n } from "@/lib/useI18n";
 import { makeSyncPayload, normalizePayload, payloadHash } from "@/lib/sync";
 import { formatNumber } from "@/lib/utils";
 
@@ -64,6 +65,7 @@ function copyText(text: string, message: string, toast: (message: string, tone?:
 
 export function NativeLanPanel() {
   const { state, mergeRemotePayload, toast } = useStore();
+  const { t, tag } = useI18n();
   const [available, setAvailable] = useState(false);
   const [status, setStatus] = useState<LanStatus>("idle");
   const [hosting, setHosting] = useState(false);
@@ -83,7 +85,7 @@ export function NativeLanPanel() {
   const lastRemote = useRef("");
   const handleEventRef = useRef<(raw: string) => void>(() => {});
 
-  const deviceName = state.sync.lan.deviceName || "萌记 Android";
+  const deviceName = state.sync.lan.deviceName || t("萌记 Android");
   const connected = status === "connected";
   const deviceCount = connected ? peers.length + 1 : 0;
   const localHash = useMemo(
@@ -288,8 +290,8 @@ export function NativeLanPanel() {
       <section className="sync-panel">
         <div className="sync-panel__head">
           <div>
-            <h2 className="sync-panel__title">手机直连</h2>
-            <p className="sync-panel__sub">当前环境没有原生局域网能力，请在 Android App 中使用。</p>
+            <h2 className="sync-panel__title">{t("手机直连")}</h2>
+            <p className="sync-panel__sub">{t("当前环境没有原生局域网能力，请在 Android App 中使用。")}</p>
           </div>
         </div>
       </section>
@@ -309,41 +311,41 @@ export function NativeLanPanel() {
           <p className="sync-hero__eyebrow">PHONE TO PHONE</p>
           <h2 className="sync-hero__title">
             {connected
-              ? `已连接 ${deviceCount} 台设备`
+              ? t("已连接 {n} 台设备", { n: deviceCount })
               : status === "connecting"
-                ? "正在建立连接…"
-                : "手机直连"}
+                ? t("正在建立连接…")
+                : t("手机直连")}
           </h2>
           <p className="sync-hero__last">
             {connected
-              ? `${hosting ? "本机是房间主机" : `已加入 ${host}`} · 不经过电脑或服务器`
-              : "一台手机创建房间，另一台输入它的 IP 和配对码；不需要电脑服务。"}
+              ? t(hosting ? "本机是房间主机 · 不经过电脑或服务器" : "已加入 {host} · 不经过电脑或服务器", { host })
+              : t("一台手机创建房间，另一台输入它的 IP 和配对码；不需要电脑服务。")}
           </p>
           {error ? <p className="lan-error">{error}</p> : null}
           <div className="sync-hero__actions">
             {connected ? (
               <>
                 <button className="btn btn-primary" type="button" onClick={syncNow}>
-                  <Icon name="sync" /><span>立即同步</span>
+                  <Icon name="sync" /><span>{t("立即同步")}</span>
                 </button>
                 <button className="btn btn-ghost" type="button" onClick={leaveRoom}>
-                  <Icon name="x" /><span>断开房间</span>
+                  <Icon name="x" /><span>{t("断开房间")}</span>
                 </button>
               </>
             ) : (
               <button className="btn btn-primary" type="button" onClick={startHost} disabled={status === "connecting"}>
-                <Icon name="plus" /><span>{status === "connecting" ? "创建中…" : "创建房间"}</span>
+                <Icon name="plus" /><span>{status === "connecting" ? t("创建中…") : t("创建房间")}</span>
               </button>
             )}
             <span className={`sync-hero__status${connected ? "" : " is-off"}`}>
-              <i /><span>{connected ? "手机直连中" : status === "connecting" ? "连接中" : "等待连接"}</span>
+              <i /><span>{t(connected ? "手机直连中" : status === "connecting" ? "连接中" : "等待连接")}</span>
             </span>
           </div>
           {connected ? (
             <div className="sync-hero__auto">
               <span className="sync-hero__auto-text">
-                <strong>自动同步</strong>
-                <span>{autoSync ? "笔记变化后自动推送" : "只在本机保留，手动同步"}</span>
+                <strong>{t("自动同步")}</strong>
+                <span>{t(autoSync ? "笔记变化后自动推送" : "只在本机保留，手动同步")}</span>
               </span>
               <label className="switch">
                 <input type="checkbox" checked={autoSync} onChange={(event) => setAutoSync(event.target.checked)} />
@@ -357,11 +359,11 @@ export function NativeLanPanel() {
       <div className="sync-stats">
         <div className="sync-stat">
           <span className="sync-stat__icon"><Icon name="notes" /></span>
-          <span className="sync-stat__text"><strong>{formatNumber(state.notes.length)}</strong><span>本机笔记</span></span>
+          <span className="sync-stat__text"><strong>{formatNumber(state.notes.length)}</strong><span>{t("本机笔记")}</span></span>
         </div>
         <div className="sync-stat">
           <span className="sync-stat__icon"><Icon name="devices" /></span>
-          <span className="sync-stat__text"><strong>{formatNumber(deviceCount)}</strong><span>在线设备</span></span>
+          <span className="sync-stat__text"><strong>{formatNumber(deviceCount)}</strong><span>{t("在线设备")}</span></span>
         </div>
       </div>
 
@@ -369,8 +371,8 @@ export function NativeLanPanel() {
         <section className="sync-panel">
           <div className="sync-panel__head">
             <div>
-              <h2 className="sync-panel__title">附近的萌记</h2>
-              <p className="sync-panel__sub">同一 Wi-Fi 下自动发现，点一下就能加入。</p>
+              <h2 className="sync-panel__title">{t("附近的萌记")}</h2>
+              <p className="sync-panel__sub">{t("同一 Wi-Fi 下自动发现，点一下就能加入。")}</p>
             </div>
             <span className="section-note">{nearbyRooms.length}</span>
           </div>
@@ -387,9 +389,9 @@ export function NativeLanPanel() {
                 </span>
                 <span className="device-row__info">
                   <span className="device-row__name">{room.name}</span>
-                  <span className="device-row__meta">{room.ip} · 配对码 {room.code}</span>
+                  <span className="device-row__meta">{room.ip} · {t("配对码")} {room.code}</span>
                 </span>
-                <span className="device-row__badge device-row__badge--paired">加入</span>
+                <span className="device-row__badge device-row__badge--paired">{t("加入")}</span>
               </button>
             ))}
           </div>
@@ -402,9 +404,9 @@ export function NativeLanPanel() {
           <section className="sync-panel">
             <div className="sync-panel__head">
               <div>
-                <h2 className="sync-panel__title">房间与地址</h2>
+                <h2 className="sync-panel__title">{t("房间与地址")}</h2>
                 <p className="sync-panel__sub">
-                  {hosting ? "把下面的 IP 和配对码告诉另一台手机。" : "已加入对方的手机房间。"}
+                  {t(hosting ? "把下面的 IP 和配对码告诉另一台手机。" : "已加入对方的手机房间。")}
                 </p>
               </div>
               <span className="sync-hero__status"><i /><span>已连接</span></span>
@@ -414,11 +416,11 @@ export function NativeLanPanel() {
               <p className="lan-code">{code}</p>
               <div className="lan-actions">
                 <button className="btn btn-soft" type="button" onClick={() => copyText(code, "配对码已复制", toast)}>
-                  <Icon name="copy" /><span>复制配对码</span>
+                  <Icon name="copy" /><span>{t("复制配对码")}</span>
                 </button>
                 {hosting ? (
                   <button className="btn btn-ghost" type="button" onClick={() => copyText(ip, "IP 已复制", toast)}>
-                    <Icon name="copy" /><span>复制 IP</span>
+                    <Icon name="copy" /><span>{t("复制 IP")}</span>
                   </button>
                 ) : null}
               </div>
@@ -459,12 +461,12 @@ export function NativeLanPanel() {
         <section className="sync-panel">
           <div className="sync-panel__head">
             <div>
-              <h2 className="sync-panel__title">加入另一台手机</h2>
-              <p className="sync-panel__sub">在创建房间的手机上查看 IP 和配对码，然后在这里输入。</p>
+              <h2 className="sync-panel__title">{t("加入另一台手机")}</h2>
+              <p className="sync-panel__sub">{t("在创建房间的手机上查看 IP 和配对码，然后在这里输入。")}</p>
             </div>
           </div>
           <div className="native-lan-form">
-            <label htmlFor="native-lan-host">对方手机 IP</label>
+            <label htmlFor="native-lan-host">{t("对方手机 IP")}</label>
             <input
               className="input"
               id="native-lan-host"
@@ -485,7 +487,7 @@ export function NativeLanPanel() {
                 )
               }
             />
-            <label htmlFor="native-lan-code">6 位配对码</label>
+            <label htmlFor="native-lan-code">{t("6 位配对码")}</label>
             <div className="lan-code-row">
               <input
                 className="input lan-code-input"
@@ -498,12 +500,12 @@ export function NativeLanPanel() {
                 onChange={(event) => setCodeInput(event.target.value.replace(/\D/g, "").slice(0, 6))}
               />
               <button className="btn btn-soft" type="button" onClick={joinRoom} disabled={status === "connecting"}>
-                <Icon name="link" /><span>{status === "connecting" ? "加入中…" : "加入"}</span>
+                <Icon name="link" /><span>{status === "connecting" ? t("加入中…") : t("加入")}</span>
               </button>
             </div>
             {error ? <p className="lan-error">{error}</p> : null}
             <p className="lan-hint">
-              {ip ? `本机 IP：${ip} · ` : ""}两台手机需在同一 Wi-Fi，端口 47821；不需要电脑或服务器。
+              {ip ? `${t("本机 IP：")}${ip} · ` : ""}{t("两台手机需在同一 Wi-Fi，端口 47821；不需要电脑或服务器。")}
             </p>
           </div>
         </section>
