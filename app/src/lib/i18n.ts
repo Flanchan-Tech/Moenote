@@ -282,6 +282,9 @@ const translations: Record<string, Translation> = {
   "编辑日程": { en: "Edit schedule", ja: "予定を編集" },
   "添加日程": { en: "Add schedule", ja: "予定を追加" },
   "循环到每一周": { en: "Repeat every week", ja: "毎週繰り返す" },
+  "明日": { en: "Tomorrow", ja: "明日" },
+  "暂无预报": { en: "No forecast", ja: "予報なし" },
+  "明日天气": { en: "Tomorrow's weather", ja: "明日の天気" },
 
   // Favorites
   "默认收藏夹": { en: "Default collection", ja: "デフォルトのコレクション" },

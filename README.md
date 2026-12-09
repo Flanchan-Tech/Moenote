@@ -1,6 +1,6 @@
 # 萌记 Moenote
 
-日系二次元 · 看板娘主题 · 磨玻璃 UI · 本地优先的笔记与备忘应用。当前版本 1.4.7。
+日系二次元 · 看板娘主题 · 磨玻璃 UI · 本地优先的笔记与备忘应用。当前版本 1.4.8。
 
 Moenote 由一个可交互的 Next.js Web App、9 屏高保真设计稿，以及一个独立 Android WebView 壳组成。数据默认只保存在本机，不依赖账号或云端。
 
@@ -12,7 +12,7 @@ Moenote 由一个可交互的 Next.js Web App、9 屏高保真设计稿，以及
 - **总览**：真实字数、收藏夹数、提醒数、使用天数和首次使用日期
 - **收藏夹**：新建、编辑、删除、颜色、展开收起、按收藏夹筛选
 - **提醒事项**：便签式提醒、时间、颜色、静音标记（当前版本为 App 内提醒，尚未接入系统通知）
-- **日程表**：月历、本周四时段日程、每周循环、真实天气
+- **日程表**：月历、本周四时段日程、每周循环、真实天气、明日天气（最高 / 最低温）
 - **文件**：导入图片、TXT、Markdown、PDF、DOCX、EPUB；图片 / 文本 / Markdown / PDF / DOCX / EPUB 预览；按全部 / 文档 / 电子书 / 图片筛选；只在萌记内删除副本，不修改手机源文件
 - **存储**：原生读取手机总空间与萌记占用，并拆分文件、笔记占用
 - **天气**：Open-Meteo、wttr.in、OpenWeatherMap、和风天气四种提供商；城市自由输入、手机定位、温度单位切换、缓存
@@ -30,6 +30,8 @@ Moenote 由一个可交互的 Next.js Web App、9 屏高保真设计稿，以及
 | English 首页 | 日本語 设置 |
 | --- | --- |
 | ![English home](docs/screenshots/home-en.png) | ![日本語 settings](docs/screenshots/settings-ja.png) |
+
+![日程表天气与明日预报](docs/screenshots/schedule-weather.png)
 
 ## 目录
 

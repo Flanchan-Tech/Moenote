@@ -71,7 +71,7 @@ keytool -genkeypair -v -keystore release.keystore -alias moenote `
 ```bash
 git init -b main
 git add .
-git commit -m "feat: add English and Japanese localization for Moenote 1.4.7"
+git commit -m "feat: add tomorrow weather and localization for Moenote 1.4.8"
 git remote add origin <your-repository-url>
 git push -u origin main
 ```

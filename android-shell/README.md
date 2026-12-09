@@ -1,4 +1,11 @@
-# 萌记 Moenote · Android 1.4.7（离线 + 局域网发现 + 蓝牙直连 + 三语）
+# 萌记 Moenote · Android 1.4.8（离线 + 局域网发现 + 蓝牙直连 + 三语）
+
+## 1.4.8 明日天气
+
+- 日程表天气卡新增明日天气：天气状况、最高 / 最低温
+- Open-Meteo、wttr.in、OpenWeatherMap、和风天气均接入明日预报
+- 天气缓存升级到 v2，旧缓存不会挡住新字段
+- 三语文案同步补齐：明日 / Tomorrow / 明日
 
 ## 1.4.7 三语界面
 
@@ -143,9 +150,9 @@
 
 ## 产物
 
-- APK：`build/moenote-1.4.7-debug.apk`
+- APK：`build/moenote-1.4.8-debug.apk`
 - 包名：`com.moenote.app`
-- versionCode 18 / versionName 1.4.7
+- versionCode 19 / versionName 1.4.8
 - minSdk 24 / targetSdk 36
 - Debug 签名，用于真机测试
 

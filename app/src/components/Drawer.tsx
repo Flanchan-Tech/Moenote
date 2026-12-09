@@ -199,7 +199,7 @@ export function Drawer() {
             </svg>
           </div>
           <p className="drawer__motto">{t("愿每次记录，都被温柔收藏。")}</p>
-          <p className="drawer__version">v1.4.7 · 2026 · made with ♥</p>
+          <p className="drawer__version">v1.4.8 · 2026 · made with ♥</p>
         </div>
       </div>
     </aside>

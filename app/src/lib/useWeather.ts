@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { WeatherProvider } from "./types";
 import { fetchWeather, type WeatherData } from "./weather";
 
-const CACHE_KEY = "moenote.weather.v1";
+const CACHE_KEY = "moenote.weather.v2";
 const FRESH_MS = 20 * 60 * 1000;
 
 interface CacheEntry {

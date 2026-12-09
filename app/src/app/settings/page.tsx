@@ -467,7 +467,7 @@ export default function SettingsPage() {
           </div>
           <div className="settings-row">
             <div className="settings-row__label"><strong>{t("软件版本")}</strong></div>
-            <span className="about-version">v1.4.7 · 2026.12</span>
+            <span className="about-version">v1.4.8 · 2026.12</span>
           </div>
           <div className="settings-row">
             <div className="settings-row__label"><strong>{t("GitHub 地址")}</strong><span>github.com/moenote</span></div>

@@ -1,12 +1,22 @@
 import type { WeatherProvider } from "./types";
 import { httpGetJson } from "./http";
 
+export type WeatherIcon = "sun" | "cloud-sun" | "cloud" | "rain" | "snow" | "storm";
+
+export interface TomorrowWeather {
+  maxC?: number;
+  minC?: number;
+  description?: string;
+  icon?: WeatherIcon;
+}
+
 export interface WeatherData {
   tempC: number;
   description: string;
-  icon: "sun" | "cloud-sun" | "cloud" | "rain" | "snow" | "storm";
+  icon: WeatherIcon;
   provider: WeatherProvider;
   updatedAt: number;
+  tomorrow?: TomorrowWeather;
 }
 
 export const WEATHER_PROVIDERS: {
@@ -84,25 +94,47 @@ async function openMeteo(city: string): Promise<WeatherData> {
   const place = await geocodeOpenMeteo(city);
   const data = await httpGetJson<{
     current?: { temperature_2m?: number; weather_code?: number };
+    daily?: {
+      weather_code?: number[];
+      temperature_2m_max?: number[];
+      temperature_2m_min?: number[];
+    };
   }>(
     `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
-      "&current=temperature_2m,weather_code&timezone=auto"
+      "&current=temperature_2m,weather_code" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto"
   );
   const current = data.current;
   if (!current || typeof current.temperature_2m !== "number") {
     throw new Error("Open-Meteo 没有返回当前温度");
   }
+  const tomorrowMax = data.daily?.temperature_2m_max?.[1];
+  const tomorrowMin = data.daily?.temperature_2m_min?.[1];
+  const tomorrowCode = data.daily?.weather_code?.[1];
+  const tomorrow = typeof tomorrowMax === "number" || typeof tomorrowMin === "number"
+    ? {
+        maxC: tomorrowMax,
+        minC: tomorrowMin,
+        ...(typeof tomorrowCode === "number" ? wmoWeather(tomorrowCode) : {}),
+      }
+    : undefined;
   return {
     tempC: current.temperature_2m,
     ...wmoWeather(Number(current.weather_code) || 0),
     provider: "open-meteo",
     updatedAt: Date.now(),
+    tomorrow,
   };
 }
 
 async function wttr(city: string): Promise<WeatherData> {
   const data = await httpGetJson<{
     current_condition?: { temp_C?: string; weatherDesc?: { value?: string }[] }[];
+    weather?: {
+      maxtempC?: string;
+      mintempC?: string;
+      hourly?: { weatherDesc?: { value?: string }[] }[];
+    }[];
   }>(`https://wttr.in/${encodeURIComponent(city)}?format=j1&lang=zh`);
   const current = data.current_condition?.[0];
   const temp = Number(current?.temp_C);
@@ -110,11 +142,24 @@ async function wttr(city: string): Promise<WeatherData> {
     throw new Error("wttr.in 没有返回当前天气");
   }
   const description = current.weatherDesc?.[0]?.value?.trim() || "多云";
+  const tomorrowRaw = data.weather?.[1];
+  const tomorrowMax = Number(tomorrowRaw?.maxtempC);
+  const tomorrowMin = Number(tomorrowRaw?.mintempC);
+  const tomorrowDescription = tomorrowRaw?.hourly?.[4]?.weatherDesc?.[0]?.value?.trim()
+    || tomorrowRaw?.hourly?.[0]?.weatherDesc?.[0]?.value?.trim();
+  const tomorrow = Number.isFinite(tomorrowMax) || Number.isFinite(tomorrowMin)
+    ? {
+        maxC: Number.isFinite(tomorrowMax) ? tomorrowMax : undefined,
+        minC: Number.isFinite(tomorrowMin) ? tomorrowMin : undefined,
+        ...(tomorrowDescription ? weatherFromText(tomorrowDescription) : {}),
+      }
+    : undefined;
   return {
     tempC: temp,
     ...weatherFromText(description),
     provider: "wttr",
     updatedAt: Date.now(),
+    tomorrow,
   };
 }
 
@@ -125,6 +170,50 @@ function owmIcon(id: number, description: string): Pick<WeatherData, "descriptio
   if (id >= 300 && id < 600) return { description: description || "雨", icon: "rain" };
   if (id >= 600 && id < 700) return { description: description || "雪", icon: "snow" };
   return weatherFromText(description);
+}
+
+async function openWeatherTomorrow(
+  latitude: number,
+  longitude: number,
+  apiKey: string
+): Promise<TomorrowWeather | undefined> {
+  try {
+    const forecast = await httpGetJson<{
+      city?: { timezone?: number };
+      list?: {
+        dt?: number;
+        main?: { temp_min?: number; temp_max?: number };
+        weather?: { id?: number; description?: string }[];
+      }[];
+    }>(
+      `https://api.openweathermap.org/data/2.5/forecast?lat=${latitude}&lon=${longitude}` +
+        `&appid=${encodeURIComponent(apiKey)}&units=metric&lang=zh_cn&cnt=16`
+    );
+    const offset = forecast.city?.timezone ?? 0;
+    const tomorrow = new Date(Date.now() + 86_400_000 + offset * 1000).toISOString().slice(0, 10);
+    const entries = (forecast.list || []).filter((entry) => {
+      if (typeof entry.dt !== "number") return false;
+      return new Date((entry.dt + offset) * 1000).toISOString().slice(0, 10) === tomorrow;
+    });
+    if (!entries.length) return undefined;
+    const maxValues = entries.map((entry) => entry.main?.temp_max).filter((value): value is number => typeof value === "number");
+    const minValues = entries.map((entry) => entry.main?.temp_min).filter((value): value is number => typeof value === "number");
+    if (!maxValues.length && !minValues.length) return undefined;
+    const midday = entries.reduce((best, entry) => {
+      if (typeof entry.dt !== "number") return best;
+      if (typeof best.dt !== "number") return entry;
+      const hour = (item: typeof entry) => Math.abs(new Date((item.dt! + offset) * 1000).getUTCHours() - 12);
+      return hour(entry) < hour(best) ? entry : best;
+    });
+    const condition = midday.weather?.[0];
+    return {
+      maxC: maxValues.length ? Math.max(...maxValues) : undefined,
+      minC: minValues.length ? Math.min(...minValues) : undefined,
+      ...owmIcon(Number(condition?.id) || 800, condition?.description || ""),
+    };
+  } catch {
+    return undefined;
+  }
 }
 
 async function openWeather(city: string, apiKey: string): Promise<WeatherData> {
@@ -145,6 +234,7 @@ async function openWeather(city: string, apiKey: string): Promise<WeatherData> {
     ...owmIcon(Number(condition?.id) || 800, condition?.description || ""),
     provider: "openweather",
     updatedAt: Date.now(),
+    tomorrow: await openWeatherTomorrow(place.latitude, place.longitude, apiKey.trim()),
   };
 }
 
@@ -156,6 +246,32 @@ function qweatherIcon(icon: string, text: string): Pick<WeatherData, "descriptio
   if (code >= 400 && code < 500) return { description: text || "雪", icon: "snow" };
   if (code === 302 || code === 303 || code === 304) return { description: text || "雷雨", icon: "storm" };
   return weatherFromText(text);
+}
+
+async function qweatherTomorrow(
+  location: string,
+  apiKey: string
+): Promise<TomorrowWeather | undefined> {
+  try {
+    const data = await httpGetJson<{
+      daily?: { tempMax?: string; tempMin?: string; textDay?: string; iconDay?: string }[];
+    }>(
+      `https://devapi.qweather.com/v7/weather/3d?location=${encodeURIComponent(location)}` +
+        `&key=${encodeURIComponent(apiKey)}&lang=zh`
+    );
+    const tomorrow = data.daily?.[1];
+    if (!tomorrow) return undefined;
+    const maxC = Number(tomorrow.tempMax);
+    const minC = Number(tomorrow.tempMin);
+    if (!Number.isFinite(maxC) && !Number.isFinite(minC)) return undefined;
+    return {
+      maxC: Number.isFinite(maxC) ? maxC : undefined,
+      minC: Number.isFinite(minC) ? minC : undefined,
+      ...qweatherIcon(tomorrow.iconDay || "", tomorrow.textDay || ""),
+    };
+  } catch {
+    return undefined;
+  }
 }
 
 async function qweather(city: string, apiKey: string): Promise<WeatherData> {
@@ -182,6 +298,7 @@ async function qweather(city: string, apiKey: string): Promise<WeatherData> {
     ...qweatherIcon(now.icon || "", now.text || ""),
     provider: "qweather",
     updatedAt: Date.now(),
+    tomorrow: await qweatherTomorrow(`${place.lon},${place.lat}`, apiKey.trim()),
   };
 }
 

@@ -59,7 +59,7 @@ pnpm start
 - 主题：看板娘 / 夜樱 / 晨雾 / 自定义；四张图分别对应侧滑栏、笔记 / 文件 / 设置、主页 / 收藏、日程 / 同步
 - 一言：Hitokoto 接口，失败自动回退本地句子
 - PWA：manifest、图标、生产环境 service worker
-- **Android 独立版**：`android-shell/build/moenote-1.4.7-debug.apk`（versionCode 18 / versionName 1.4.7），静态 Web 资源打包进 APK；真实沉浸式系统状态栏、局域网 UDP 自动发现 + TCP 直连、App 内蓝牙 RFCOMM 直连；1.4.6 日程天气接真实数据；1.4.7 简体中文 / English / 日本語三语界面。详见 [android-shell/README.md](../android-shell/README.md)
+- **Android 独立版**：`android-shell/build/moenote-1.4.8-debug.apk`（versionCode 19 / versionName 1.4.8），静态 Web 资源打包进 APK；真实沉浸式系统状态栏、局域网 UDP 自动发现 + TCP 直连、App 内蓝牙 RFCOMM 直连；1.4.6 日程天气接真实数据；1.4.7 简体中文 / English / 日本語三语界面；1.4.8 日程天气加入明日预报。详见 [android-shell/README.md](../android-shell/README.md)
 
 ## 局域网同步
 

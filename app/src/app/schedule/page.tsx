@@ -64,15 +64,21 @@ export default function SchedulePage() {
   const weekMeta = `${shortDate(weekDays[0].toISOString())} — ${shortDate(weekDays[6].toISOString())}`;
   const city = state.settings.city || "东京";
   const weather = useWeather(city, state.settings.weatherProvider, state.settings.weatherApiKey);
-  const weatherTemp = weather.data?.tempC;
-  const temp = typeof weatherTemp === "number"
-    ? `${Math.round(state.settings.tempUnit === "f" ? weatherTemp * 9 / 5 + 32 : weatherTemp)}°`
+  const displayTemp = (value?: number) => typeof value === "number"
+    ? `${Math.round(state.settings.tempUnit === "f" ? value * 9 / 5 + 32 : value)}°`
     : "—";
+  const temp = displayTemp(weather.data?.tempC);
   const weatherText = t(weather.data?.description
     || (weather.loading ? "获取中…" : weather.error ? "天气暂不可用" : "—"));
   const weatherDetail = t(weather.data
     ? "实时天气 · 需要联网"
     : weather.loading ? "正在获取天气…" : "天气暂不可用");
+  const tomorrow = weather.data?.tomorrow;
+  const tomorrowText = tomorrow?.description
+    ? t(tomorrow.description)
+    : t(weather.loading ? "获取中…" : "暂无预报");
+  const tomorrowMax = displayTemp(tomorrow?.maxC);
+  const tomorrowMin = displayTemp(tomorrow?.minC);
 
   const openDialog = (item: ScheduleItem | null, selectedPeriod: SchedulePeriod) => {
     setEditing(item);
@@ -196,6 +202,16 @@ export default function SchedulePage() {
                 <div className="weather-now__temp"><strong>{temp}</strong></div>
                 <p className="weather-now__detail">{weatherDetail}</p>
               </div>
+            </div>
+            <div className={`weather-tomorrow${tomorrow ? "" : " is-empty"}`} aria-label={t("明日天气")}>
+              <span className="weather-tomorrow__icon"><Icon name={tomorrow?.icon || "cloud-sun"} /></span>
+              <span className="weather-tomorrow__text">
+                <strong>{t("明日")}</strong>
+                <span>{tomorrowText}</span>
+              </span>
+              <span className="weather-tomorrow__temp">
+                {tomorrowMax} <small>/ {tomorrowMin}</small>
+              </span>
             </div>
           </section>
         </div>
