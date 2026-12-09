@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-scene="dawn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app">
+  <title>文件 · 萌记 Moenote</title>
+  <script src="js/core.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .files-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .files-head .page-head {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    .files-import {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: none;
+      margin-bottom: 4px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+      transition: transform var(--dur-fast) var(--ease);
+    }
+
+    .files-import:active {
+      transform: scale(0.93);
+    }
+
+    .storage-card {
+      position: relative;
+      display: flex;
+      margin-top: 20px;
+      padding: 17px;
+      align-items: center;
+      gap: 15px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      background:
+        radial-gradient(90% 140% at 88% 0%, rgba(255, 223, 234, 0.42), transparent 62%),
+        var(--paper);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    }
+
+    .storage-ring {
+      position: relative;
+      display: grid;
+      width: 82px;
+      height: 82px;
+      flex: none;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary-deep) 0 24%, var(--line-strong) 24% 100%);
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--primary-deep) 24%, transparent);
+    }
+
+    .storage-ring::before {
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      background: var(--glass-solid);
+      content: "";
+    }
+
+    .storage-ring__text {
+      position: relative;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .storage-ring__text strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .storage-ring__text span {
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .storage-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .storage-info__label {
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .storage-info__value {
+      margin-top: 3px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .storage-info__value small {
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .storage-info__bar {
+      height: 5px;
+      margin-top: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--line-strong);
+    }
+
+    .storage-info__bar i {
+      display: block;
+      width: 24%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--primary-deep), var(--accent));
+    }
+
+    .file-filters {
+      display: flex;
+      margin-top: 18px;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .file-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .file-filters .chip {
+      flex: none;
+      min-height: 44px;
+    }
+
+    .file-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .file-card {
+      display: flex;
+      min-height: 72px;
+      padding: 11px 11px 11px 12px;
+      align-items: center;
+      gap: 11px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      text-align: left;
+      transition: transform var(--dur-fast) var(--ease), background var(--dur) var(--ease);
+    }
+
+    .file-card:active {
+      transform: scale(0.988);
+    }
+
+    .file-card__icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: none;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--file-color);
+      background: color-mix(in srgb, var(--file-color) 14%, transparent);
+    }
+
+    .file-card__icon .icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .file-card__info {
+      display: grid;
+      min-width: 0;
+      flex: 1;
+      gap: 2px;
+    }
+
+    .file-card__name {
+      overflow: hidden;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-card__meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--faint);
+      font-size: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .file-card__meta .dot {
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .file-card__action {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: none;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--faint);
+      background: var(--subtle-bg);
+    }
+
+    .file-card__action .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .file-empty {
+      padding-top: 10px;
+    }
+
+    .file-empty .empty-state__art {
+      width: 104px;
+      height: 104px;
+    }
+  </style>
+</head>
+<body data-page="files" data-page-title="navFiles">
+  <div class="scene" aria-hidden="true">
+    <img class="scene__art scene__art--base" src="assets/scene.svg" alt="">
+    <img class="scene__art scene__art--slot" data-scene-slot="writing" src="assets/writing-bg.jpg" alt="">
+    <div class="scene__custom"></div>
+    <div class="scene__wash"></div>
+    <div class="scene__grain"></div>
+  </div>
+
+  <c-topbar></c-topbar>
+  <c-drawer></c-drawer>
+
+  <main class="app-main">
+    <div class="files-head">
+      <div class="page-head">
+        <p class="page-kicker">LITTLE ARCHIVE</p>
+        <h1 class="page-title" data-i18n="filesTitle">文件</h1>
+        <p class="page-sub" data-i18n="filesSub">导出的笔记、图片和附件，都收在这里。</p>
+      </div>
+      <button class="files-import" id="import-file" type="button" data-i18n-aria-label="importFile" aria-label="导入文件">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#upload"></use></svg>
+      </button>
+    </div>
+
+    <section class="storage-card" aria-label="存储空间">
+      <div class="storage-ring">
+        <div class="storage-ring__text">
+          <strong>24%</strong>
+          <span data-i18n="storageUsed">已用空间</span>
+        </div>
+      </div>
+      <div class="storage-info">
+        <p class="storage-info__label">MOENOTE CLOUD</p>
+        <p class="storage-info__value">486 MB <small>/ 2 GB</small></p>
+        <div class="storage-info__bar" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="allFiles">全部文件</h2>
+      <span class="section-note" id="file-count">4 FILES</span>
+    </div>
+
+    <div class="file-filters" id="file-filters">
+      <button class="chip is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="allFiles">全部文件</button>
+      <button class="chip" type="button" data-filter="exports" aria-pressed="false" data-i18n="notesExport">笔记导出</button>
+      <button class="chip" type="button" data-filter="images" aria-pressed="false" data-i18n="images">图片</button>
+    </div>
+
+    <div class="section-head" style="margin-top:12px;">
+      <span class="section-note" id="file-hint">MARKDOWN · PDF · JPG · DOCX</span>
+    </div>
+
+    <div class="file-list" id="file-list"></div>
+
+    <div class="empty-state file-empty" id="file-empty" hidden>
+      <img class="empty-state__art" src="assets/mascot.svg" alt="趴在笔记本上打盹的小猫">
+      <h2 class="empty-state__title" data-i18n="fileEmpty">这里还没有文件</h2>
+      <p class="empty-state__desc" data-i18n="fileEmptyDesc">导出一篇笔记，或从手机里导入一个文件。</p>
+      <button class="btn btn-primary" id="empty-import" type="button">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#upload"></use></svg>
+        <span data-i18n="importFile">导入文件</span>
+      </button>
+    </div>
+  </main>
+  <input id="file-input" type="file" hidden>
+
+  <script src="js/files.js"></script>
+</body>
+</html>

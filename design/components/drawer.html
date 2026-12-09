@@ -1,0 +1,502 @@
+<aside class="drawer" id="app-drawer" aria-hidden="true" aria-label="侧滑栏">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__art" aria-hidden="true"></div>
+    <div class="drawer__veil" aria-hidden="true"></div>
+    <div class="drawer__glow drawer__glow--a" aria-hidden="true"></div>
+    <div class="drawer__glow drawer__glow--b" aria-hidden="true"></div>
+
+    <div class="drawer__top">
+      <p class="drawer__eyebrow">MOE NOTE · MENU</p>
+      <button class="drawer__close" type="button" data-drawer-close aria-label="关闭侧滑栏">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#x"></use></svg>
+      </button>
+    </div>
+
+    <a class="drawer__profile" href="settings.html">
+      <span class="drawer__avatar-ring">
+        <img class="drawer__avatar" data-avatar src="assets/moe-avatar.jpg" alt="萌奈的头像">
+      </span>
+      <span class="drawer__identity">
+        <strong class="drawer__name" data-user-name>萌奈</strong>
+        <span class="drawer__handle">@moe_note · 住在东京的插画师</span>
+      </span>
+      <span class="drawer__edit" aria-hidden="true">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#edit"></use></svg>
+      </span>
+    </a>
+
+    <div class="drawer__quote">
+      <div class="drawer__quote-head">
+        <span class="drawer__quote-label">
+          <svg class="icon icon--xs" aria-hidden="true"><use href="icons.svg#sparkles"></use></svg>
+          <span data-i18n="hitokotoLabel">今日一言</span>
+        </span>
+        <button class="drawer__quote-refresh" type="button" data-hitokoto-refresh data-i18n-aria-label="hitokotoRefresh">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#refresh"></use></svg>
+        </button>
+      </div>
+      <p class="drawer__quote-text" data-hitokoto>今日も、小さな幸せを集めよう。</p>
+      <p class="drawer__quote-source" data-hitokoto-source>— 萌记手帖</p>
+    </div>
+
+    <nav class="drawer__nav" aria-label="主导航">
+      <a class="drawer__nav-item" href="home.html" data-nav="notes">
+        <span class="drawer__nav-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#notes"></use></svg></span>
+        <span class="drawer__nav-label" data-i18n="navNotes">笔记</span>
+        <span class="drawer__nav-marker" aria-hidden="true"></span>
+      </a>
+      <a class="drawer__nav-item" href="favorites.html" data-nav="favorites">
+        <span class="drawer__nav-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#star"></use></svg></span>
+        <span class="drawer__nav-label" data-i18n="navFavorites">收藏</span>
+        <span class="drawer__nav-marker" aria-hidden="true"></span>
+      </a>
+      <a class="drawer__nav-item" href="files.html" data-nav="files">
+        <span class="drawer__nav-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#folder"></use></svg></span>
+        <span class="drawer__nav-label" data-i18n="navFiles">文件</span>
+        <span class="drawer__nav-marker" aria-hidden="true"></span>
+      </a>
+      <a class="drawer__nav-item" href="reminders.html" data-nav="reminders">
+        <span class="drawer__nav-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#bell"></use></svg></span>
+        <span class="drawer__nav-label" data-i18n="navReminders">提醒事项</span>
+        <span class="drawer__nav-marker" aria-hidden="true"></span>
+      </a>
+      <a class="drawer__nav-item" href="schedule.html" data-nav="schedule">
+        <span class="drawer__nav-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#calendar"></use></svg></span>
+        <span class="drawer__nav-label" data-i18n="navSchedule">日程表</span>
+        <span class="drawer__nav-marker" aria-hidden="true"></span>
+      </a>
+      <a class="drawer__nav-item" href="sync.html" data-nav="sync">
+        <span class="drawer__nav-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#sync"></use></svg></span>
+        <span class="drawer__nav-label" data-i18n="navSync">跨设备同步</span>
+        <span class="drawer__nav-badge" data-i18n="syncBadge">待同步</span>
+      </a>
+      <a class="drawer__nav-item" href="settings.html" data-nav="settings">
+        <span class="drawer__nav-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#settings"></use></svg></span>
+        <span class="drawer__nav-label" data-i18n="navSettings">设置</span>
+        <span class="drawer__nav-marker" aria-hidden="true"></span>
+      </a>
+    </nav>
+
+    <div class="drawer__foot">
+      <div class="drawer__mascot" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+          <path d="M15 27c0-11 7-18 17-18s17 7 17 18v10c0 9-7 15-17 15s-17-6-17-15Z" fill="rgba(255,255,255,.48)" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M17 18 14 7l11 5M47 18l3-11-11 5" fill="rgba(255,255,255,.36)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M25 31c1.4 1.5 2.9 1.5 4.3 0M35 31c1.4 1.5 2.9 1.5 4.3 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M29 37c1.8 1.4 3.6 1.4 5.4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="22" cy="35" r="2.4" fill="currentColor" opacity=".2"/>
+          <circle cx="42" cy="35" r="2.4" fill="currentColor" opacity=".2"/>
+        </svg>
+      </div>
+      <p class="drawer__motto" data-i18n="drawerMotto">愿每次记录，都被温柔收藏。</p>
+      <p class="drawer__version">v1.0.0 · 2026 · made with ♥</p>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility var(--dur-sheet) var(--ease);
+  }
+
+  .drawer.is-open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .drawer .drawer__scrim {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: rgba(7, 15, 14, 0.46);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: opacity var(--dur-sheet) var(--ease);
+  }
+
+  .drawer.is-open .drawer__scrim {
+    opacity: 1;
+  }
+
+  .drawer .drawer__panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    width: 86%;
+    max-width: 344px;
+    padding: calc(var(--status-h) + 8px) 14px calc(16px + var(--safe-bottom));
+    flex-direction: column;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 249, 241, 0.16);
+    border-radius: 0 30px 30px 0;
+    background: color-mix(in srgb, var(--primary) 72%, #0f1e1b);
+    box-shadow: 24px 0 70px rgba(5, 12, 11, 0.42);
+    transform: translateX(-102%);
+    transition: transform var(--dur-sheet) var(--ease-sheet);
+  }
+
+  .drawer.is-open .drawer__panel {
+    transform: translateX(0);
+  }
+
+  .drawer .drawer__art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    background-size: cover;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .drawer .drawer__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(5, 15, 14, 0.22) 0%, rgba(5, 15, 14, 0.25) 40%, rgba(4, 11, 10, 0.66) 100%),
+      radial-gradient(90% 42% at 18% 10%, rgba(255, 232, 196, 0.16), transparent 70%);
+    pointer-events: none;
+  }
+
+  .drawer[data-theme="dark"] .drawer__panel {
+    background: color-mix(in srgb, var(--primary) 44%, #0a1413);
+  }
+
+  .drawer[data-theme="dark"] .drawer__veil {
+    background:
+      linear-gradient(180deg, rgba(5, 15, 14, 0.38) 0%, rgba(5, 15, 14, 0.42) 40%, rgba(4, 11, 10, 0.78) 100%),
+      radial-gradient(90% 42% at 18% 10%, rgba(255, 232, 196, 0.12), transparent 70%);
+  }
+
+  .drawer[data-preset="custom"] .drawer__panel {
+    background: color-mix(in srgb, var(--primary) 34%, #0a1413);
+  }
+
+  .drawer[data-preset="custom"] .drawer__veil {
+    background:
+      linear-gradient(180deg, rgba(5, 15, 14, 0.42) 0%, rgba(5, 15, 14, 0.46) 40%, rgba(4, 11, 10, 0.8) 100%),
+      radial-gradient(90% 42% at 18% 10%, rgba(255, 232, 196, 0.1), transparent 70%);
+  }
+
+  .drawer .drawer__top,
+  .drawer .drawer__profile,
+  .drawer .drawer__quote,
+  .drawer .drawer__nav,
+  .drawer .drawer__foot {
+    position: relative;
+    z-index: 2;
+  }
+
+  .drawer .drawer__top,
+  .drawer .drawer__name,
+  .drawer .drawer__nav-label,
+  .drawer .drawer__motto {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.22);
+  }
+
+  .drawer .drawer__glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .drawer .drawer__glow--a {
+    z-index: 1;
+    top: -80px;
+    right: -70px;
+    width: 250px;
+    height: 230px;
+    background: radial-gradient(circle, rgba(255, 224, 178, 0.24), transparent 68%);
+  }
+
+  .drawer .drawer__glow--b {
+    z-index: 1;
+    bottom: 80px;
+    left: -90px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--primary) 36%, transparent), transparent 68%);
+  }
+
+  .drawer .drawer__top {
+    display: flex;
+    padding: 0 3px 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer .drawer__eyebrow {
+    color: rgba(255, 249, 241, 0.58);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+  }
+
+  .drawer .drawer__close {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgba(255, 249, 241, 0.22);
+    border-radius: 12px;
+    color: #fff9f1;
+    background: rgba(255, 249, 241, 0.12);
+  }
+
+  .drawer .drawer__profile {
+    display: flex;
+    padding: 10px 4px 14px;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .drawer .drawer__avatar-ring {
+    display: block;
+    width: 54px;
+    height: 54px;
+    flex: none;
+    padding: 2.5px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff8ec, rgba(255, 255, 255, 0.2) 42%, #e7b07c);
+    box-shadow: 0 7px 18px rgba(6, 16, 14, 0.28);
+  }
+
+  .drawer .drawer__avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .drawer .drawer__identity {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    gap: 3px;
+  }
+
+  .drawer .drawer__name {
+    overflow: hidden;
+    color: #fff9f1;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .drawer .drawer__handle {
+    overflow: hidden;
+    color: rgba(255, 249, 241, 0.66);
+    font-size: 10px;
+    letter-spacing: 0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .drawer .drawer__edit {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    place-items: center;
+    border-radius: 11px;
+    color: #fff9f1;
+    background: rgba(255, 249, 241, 0.12);
+  }
+
+  .drawer .drawer__quote {
+    position: relative;
+    margin: 0 1px 16px;
+    padding: 13px 14px 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 249, 241, 0.17);
+    border-radius: 19px;
+    background:
+      radial-gradient(100% 100% at 100% 0%, color-mix(in srgb, var(--primary) 25%, transparent), transparent 62%),
+      rgba(5, 16, 15, 0.38);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .drawer .drawer__quote::before {
+    position: absolute;
+    top: -8px;
+    right: 10px;
+    color: #fff9f1;
+    font-family: Georgia, serif;
+    font-size: 64px;
+    line-height: 1;
+    opacity: 0.1;
+    content: "“";
+  }
+
+  .drawer .drawer__quote-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer .drawer__quote-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ffd39b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .drawer .drawer__quote-refresh {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin: -12px -12px -11px 0;
+    place-items: center;
+    border-radius: 12px;
+    color: rgba(255, 249, 241, 0.72);
+    background: transparent;
+  }
+
+  .drawer .drawer__quote-refresh:active {
+    background: rgba(255, 249, 241, 0.1);
+  }
+
+  .drawer .drawer__quote-text {
+    position: relative;
+    margin-top: 7px;
+    color: #fff9f1;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  .drawer .drawer__quote-source {
+    margin-top: 7px;
+    color: rgba(255, 249, 241, 0.56);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-align: right;
+  }
+
+  .drawer .drawer__nav {
+    display: grid;
+    gap: 3px;
+  }
+
+  .drawer .drawer__nav-item {
+    position: relative;
+    display: flex;
+    min-height: 50px;
+    padding: 0 10px 0 8px;
+    align-items: center;
+    gap: 10px;
+    border-radius: 16px;
+    color: rgba(255, 249, 241, 0.82);
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+
+  .drawer .drawer__nav-item:active {
+    transform: scale(0.985);
+  }
+
+  .drawer .drawer__nav-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    place-items: center;
+    border-radius: 11px;
+    color: #fff9f1;
+    background: rgba(255, 249, 241, 0.12);
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+
+  .drawer .drawer__nav-icon .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .drawer .drawer__nav-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .drawer .drawer__nav-marker {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .drawer .drawer__nav-badge {
+    padding: 2px 7px;
+    border-radius: 999px;
+    color: #ffe0b4;
+    background: rgba(255, 206, 136, 0.16);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .drawer .drawer__nav-item.is-active {
+    color: #fffdf8;
+    background:
+      linear-gradient(100deg, rgba(255, 249, 241, 0.24), rgba(255, 249, 241, 0.12));
+    box-shadow: inset 0 0 0 1px rgba(255, 249, 241, 0.14);
+  }
+
+  .drawer .drawer__nav-item.is-active .drawer__nav-icon {
+    color: #3a2816;
+    background: linear-gradient(145deg, #ffdda2, var(--accent));
+    box-shadow: 0 5px 13px rgba(4, 12, 10, 0.24);
+  }
+
+  .drawer .drawer__nav-item.is-active .drawer__nav-marker {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 249, 241, 0.14);
+  }
+
+  .drawer .drawer__foot {
+    display: flex;
+    margin-top: auto;
+    padding: 26px 8px 2px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .drawer .drawer__mascot {
+    color: #fff9f1;
+    opacity: 0.78;
+    transform: rotate(-3deg);
+  }
+
+  .drawer .drawer__motto {
+    margin-top: 4px;
+    color: rgba(255, 249, 241, 0.7);
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .drawer .drawer__version {
+    margin-top: 3px;
+    color: rgba(255, 249, 241, 0.46);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+</style>

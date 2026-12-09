@@ -1,0 +1,30 @@
+{
+  "name": "萌记 Moenote",
+  "short_name": "萌记",
+  "description": "一本会认真收藏日常的看板娘笔记。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e7d5e5",
+  "theme_color": "#2e8b7e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

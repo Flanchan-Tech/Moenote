@@ -1,0 +1,1043 @@
+/* Next.js / browser integration layer. Design CSS comes first. */
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.scene {
+  width: 100%;
+  height: 100%;
+}
+
+.scene__art--slot {
+  pointer-events: none;
+}
+
+.drawer__art {
+  background-size: cover;
+  background-position: 50% 50%;
+}
+
+.toast-stack {
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+}
+
+.reminders-head {
+  position: relative;
+}
+
+.reminders-head .page-head {
+  margin-bottom: 20px;
+  padding-right: 54px;
+}
+
+.reminders-head .favorites-add {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin-bottom: 0;
+}
+
+/* LAN sync */
+.sync-hero__title {
+  text-wrap: balance;
+}
+
+.lan-offline-note {
+  display: flex;
+  margin-top: 16px;
+  padding: 10px 12px;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid var(--line-faint);
+  border-radius: 13px;
+  color: var(--primary-deep);
+  background: var(--primary-softer);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.lan-offline-note .icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.lan-tabs {
+  display: flex;
+  width: 100%;
+  margin-top: 18px;
+}
+
+.lan-tabs button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lan-tabs .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.lan-error {
+  margin-top: 8px;
+  color: var(--danger);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lan-create-block {
+  display: grid;
+  margin-top: 12px;
+  padding: 14px;
+  gap: 10px;
+  border: 1px solid var(--line-faint);
+  border-radius: 16px;
+  background: var(--subtle-bg);
+}
+
+.lan-create-block p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lan-create-block .btn {
+  width: 100%;
+}
+
+.file-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  padding-top: var(--android-status-bar-height, 0px);
+  flex-direction: column;
+  color: var(--ink);
+  background:
+    radial-gradient(90% 60% at 84% 0%, rgba(255, 223, 234, 0.36), transparent 58%),
+    linear-gradient(180deg, #fffdf9 0%, #fbf5ec 100%);
+  animation: file-preview-in 0.22s var(--ease);
+}
+
+@keyframes file-preview-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.file-preview__head {
+  display: flex;
+  padding: 12px 18px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--glass-solid) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.file-preview__close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--ink);
+  background: var(--subtle-bg);
+}
+
+.file-preview__close .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.file-preview__title {
+  min-width: 0;
+  flex: 1;
+}
+
+.file-preview__kicker {
+  color: var(--faint);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.file-preview__title h2 {
+  overflow: hidden;
+  margin-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-preview__size {
+  flex: none;
+  color: var(--faint);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.file-preview__body {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: 18px 18px calc(28px + env(safe-area-inset-bottom));
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.file-preview__image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  margin: 0 auto;
+  border-radius: 16px;
+  object-fit: contain;
+  box-shadow: var(--shadow-md, 0 18px 40px rgba(60, 40, 30, 0.16));
+}
+
+.file-preview__text,
+.file-preview__markdown,
+.file-preview__docx,
+.file-preview__epub {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.file-preview__text {
+  margin: 0;
+  font-family: var(--font-ui);
+  white-space: pre-wrap;
+}
+
+.file-preview__markdown h1,
+.file-preview__markdown h2,
+.file-preview__markdown h3,
+.file-preview__docx h1,
+.file-preview__docx h2,
+.file-preview__docx h3,
+.file-preview__epub h3 {
+  margin: 1.1em 0 0.45em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.file-preview__markdown h1,
+.file-preview__docx h1 {
+  font-size: 23px;
+}
+
+.file-preview__markdown h2,
+.file-preview__docx h2 {
+  font-size: 19px;
+}
+
+.file-preview__markdown h3,
+.file-preview__docx h3,
+.file-preview__epub h3 {
+  font-size: 16px;
+}
+
+.file-preview__markdown p,
+.file-preview__docx p,
+.file-preview__epub p {
+  margin: 0.6em 0;
+  white-space: pre-wrap;
+}
+
+.file-preview__markdown ul,
+.file-preview__markdown ol,
+.file-preview__docx ul,
+.file-preview__docx ol {
+  margin: 0.6em 0;
+  padding-left: 1.4em;
+}
+
+.file-preview__markdown blockquote,
+.file-preview__docx blockquote {
+  margin: 0.8em 0;
+  padding: 6px 12px;
+  border-left: 3px solid var(--primary);
+  color: var(--muted);
+  background: var(--primary-soft);
+}
+
+.file-preview__markdown code,
+.file-preview__docx code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--subtle-bg);
+}
+
+.file-preview__markdown pre,
+.file-preview__docx pre {
+  padding: 12px;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--subtle-bg);
+}
+
+.file-preview__markdown img,
+.file-preview__docx img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.file-preview__markdown table,
+.file-preview__docx table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.file-preview__markdown th,
+.file-preview__markdown td,
+.file-preview__docx th,
+.file-preview__docx td {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.file-preview__epub section + section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.file-preview__epub p {
+  color: var(--muted);
+}
+
+.file-preview__pdf-wrap {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.file-preview__pdf {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.file-preview__pdf-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(60, 40, 30, 0.16);
+}
+
+.file-preview__pdf-note {
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.file-preview__loading,
+.file-preview__error {
+  display: flex;
+  padding: 72px 20px;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.file-preview__loading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.file-preview__loading .spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--primary-deep);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.file-preview__error-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 18px;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.file-preview__error h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.file-preview__error p {
+  max-width: 320px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (min-width: 720px) {
+  .file-preview__body {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+}
+
+.weather-provider-select {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.weather-key-input {
+  width: 100%;
+  margin-top: 8px;
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+}
+
+.weather-key-hint a {
+  color: var(--primary-deep);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.city-control {
+  display: flex;
+  margin-top: 8px;
+  gap: 8px;
+}
+
+.city-control .city-input {
+  min-width: 0;
+  flex: 1;
+  height: 46px;
+}
+
+.city-locate {
+  flex: none;
+  min-height: 46px;
+  padding: 0 14px;
+}
+
+.lan-kicker {
+  margin-bottom: 4px;
+  color: var(--faint);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+}
+
+.bt-panel .sync-panel__head {
+  align-items: flex-start;
+}
+
+.bt-actions {
+  display: flex;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bt-actions .btn {
+  flex: 1;
+  min-width: 132px;
+}
+
+.bt-auto {
+  margin-top: 12px;
+}
+
+.bt-stats {
+  margin-top: 12px;
+}
+
+.bt-pair-head {
+  display: flex;
+  margin-top: 14px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.btn--sm {
+  min-height: 32px;
+  padding: 0 9px;
+  font-size: 10px;
+}
+
+.bt-host-state {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: var(--subtle-bg);
+}
+
+.discovered-room {
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.discovered-room:active {
+  background: var(--primary-softer);
+}
+
+.native-lan-form {
+  display: grid;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.native-lan-form > label {
+  display: block;
+  margin-bottom: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.native-lan-form > .input {
+  width: 100%;
+  height: 46px;
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 14px;
+}
+
+.native-lan-form .lan-code-row {
+  margin-bottom: 2px;
+}
+
+.native-lan-form .lan-hint {
+  margin-top: 2px;
+}
+
+.lan-join-block {
+  margin-top: 14px;
+}
+
+.lan-join-block > label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.lan-code-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.lan-code-input {
+  min-width: 0;
+  flex: 1;
+  height: 46px;
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.lan-code-row .btn {
+  flex: none;
+  min-height: 46px;
+  padding: 0 14px;
+}
+
+.lan-hint {
+  margin-top: 10px;
+  color: var(--faint);
+  font-size: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.lan-hint code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--subtle-bg);
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+}
+
+.lan-code-card {
+  display: grid;
+  margin-top: 12px;
+  padding: 16px 12px 14px;
+  place-items: center;
+  border: 1px solid var(--line-faint);
+  border-radius: 18px;
+  background: var(--primary-softer);
+}
+
+.lan-code-label {
+  color: var(--faint);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+}
+
+.lan-code {
+  margin-top: 3px;
+  color: var(--primary-deep);
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.lan-actions {
+  display: flex;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lan-invite {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  color: var(--muted);
+  background: var(--subtle-bg);
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lan-empty {
+  padding: 14px 0;
+  color: var(--faint);
+  font-size: 11px;
+  text-align: center;
+}
+
+.lan-ble-panel .sync-panel__head {
+  align-items: flex-start;
+}
+
+.ble-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--primary-deep);
+  background: var(--primary-soft);
+}
+
+.ble-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.lan-ble-actions {
+  display: flex;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.lan-ble-actions .btn {
+  flex: 1;
+  min-width: 132px;
+}
+
+.lan-steps {
+  display: grid;
+  margin: 15px 0 0;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.lan-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lan-steps li > span {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--primary-deep);
+  background: var(--primary-soft);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.lan-steps p {
+  margin-top: 1px;
+}
+
+.sync-orbit.is-syncing .sync-orbit__core .icon {
+  animation: spin 0.9s linear infinite;
+}
+
+/* Compact remove affordance for favorites notes. */
+.fav-swipe {
+  position: relative;
+}
+
+.fav-remove-inline {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  z-index: 3;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--danger);
+  background: var(--subtle-bg-strong);
+  transform: translateY(-50%);
+}
+
+.fav-remove-inline .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.fav-note {
+  padding-right: 46px;
+}
+
+/* Hide the fake status bar when the app runs standalone on a real phone.
+   The design keeps it in browser preview for visual parity. */
+@media (display-mode: standalone) {
+  .app-topbar .statusbar {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Delete note confirmation sheet */
+.file-delete-sheet .sheet__title {
+  font-size: 25px;
+}
+
+.file-delete__item {
+  display: flex;
+  margin-top: 18px;
+  padding: 14px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+.file-delete__icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--primary-deep);
+  background: var(--primary-soft);
+}
+
+.file-delete__icon .icon {
+  width: 21px;
+  height: 21px;
+}
+
+.file-delete__info {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.file-delete__info strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-delete__info span {
+  color: var(--faint);
+  font-size: 10px;
+}
+
+.delete-sheet {
+  max-width: 560px;
+  margin: 0 auto;
+  background:
+    radial-gradient(90% 44% at 8% 0%, color-mix(in srgb, var(--danger) 6%, transparent), transparent 62%),
+    linear-gradient(180deg, #fffdf9 0%, #fbf5ec 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.delete-sheet__head {
+  display: flex;
+  margin-bottom: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.delete-sheet__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--danger) 18%, transparent);
+  border-radius: 16px;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--glass-strong));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.delete-sheet__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.delete-sheet .sheet__title {
+  font-size: 26px;
+}
+
+.delete-sheet .sheet__sub {
+  max-width: 34em;
+  margin-top: 5px;
+  line-height: 1.65;
+}
+
+.delete-note {
+  position: relative;
+  margin-top: 18px;
+  padding: 20px 17px 15px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.86), rgba(255, 250, 242, 0.68)),
+    radial-gradient(90% 80% at 100% 0%, color-mix(in srgb, var(--danger) 8%, transparent), transparent 70%);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.delete-note__tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 72px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  opacity: 0.72;
+  transform: translateX(-50%) rotate(-1.6deg);
+}
+
+.delete-note__kicker {
+  color: var(--faint);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+}
+
+.delete-note__title {
+  display: -webkit-box;
+  margin-top: 6px;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.delete-note__excerpt {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.delete-note__meta {
+  margin-top: 10px;
+  color: var(--faint);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.delete-sheet__actions {
+  display: flex;
+  margin-top: 16px;
+  gap: 9px;
+}
+
+.delete-sheet__actions .btn {
+  flex: 1;
+  min-height: 48px;
+}
+
+/* Android app: use the real system status bar, edge-to-edge. */
+html.is-android {
+  --appbar-h: calc(var(--android-status-bar-height, 24px) + var(--bar-h));
+}
+
+html.is-android .app-topbar {
+  box-sizing: border-box;
+  height: var(--appbar-h);
+  padding-top: var(--android-status-bar-height, 24px);
+}
+
+html.is-android .app-topbar .statusbar {
+  display: none;
+}
+
+html.is-android .app-topbar .topbar {
+  height: var(--bar-h);
+}
+
+html.is-android .drawer .drawer__panel {
+  padding-top: calc(var(--android-status-bar-height, 24px) + 8px);
+}
+
+html.is-android .drawer .drawer__top {
+  padding-top: 0;
+}
+
+@media (min-width: 720px) {
+  body {
+    background:
+      radial-gradient(120% 80% at 15% 0%, rgba(255, 236, 244, 0.75), transparent 60%),
+      radial-gradient(100% 80% at 90% 100%, rgba(214, 234, 226, 0.6), transparent 64%),
+      #e7d5e5;
+  }
+
+  .scene,
+  .app-topbar {
+    width: 480px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .scene {
+    border-radius: 0;
+  }
+
+  .app-main {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .format-dock {
+    width: 480px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .fab {
+    left: calc(50% + 80px);
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .app-main--home {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+}
+
+/* In an installed app, honour the device safe area without losing the
+   designed 34px breathing room in a normal browser. */
+@media (display-mode: standalone) {
+  :root {
+    --safe-bottom: max(34px, env(safe-area-inset-bottom));
+  }
+}

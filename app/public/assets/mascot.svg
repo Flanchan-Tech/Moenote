@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="趴在笔记本上打盹的小猫">
+  <defs>
+    <linearGradient id="book" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffafc"/>
+      <stop offset="1" stop-color="#f5e2ec"/>
+    </linearGradient>
+    <linearGradient id="cat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdfd"/>
+      <stop offset="1" stop-color="#f7e3ea"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <ellipse cx="120" cy="158" rx="82" ry="10" fill="#6c4a73" opacity=".14" filter="url(#shadow)"/>
+  <g transform="rotate(-4 120 100)">
+    <path d="M47 99c0-6 5-10 11-9l55 7 56-7c6-1 11 3 11 9v45c0 5-4 9-9 9l-58-7-58 7c-5 0-9-4-9-9Z" fill="url(#book)" stroke="#e8c7d7" stroke-width="1.5"/>
+    <path d="M114 97v56" stroke="#e8c7d7" stroke-width="1.5"/>
+    <path d="M66 115h34M66 125h31M66 135h24M139 115h34M139 125h28M139 135h32" stroke="#d9b6c8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <g>
+    <path d="M75 101c5-27 22-42 47-42 27 0 45 17 49 47 1 10-4 17-13 20l-22 7-52-2c-8-3-11-13-9-30Z" fill="url(#cat)" stroke="#d9b1c3" stroke-width="1.6"/>
+    <path d="M83 72 75 44l25 13M160 71l10-27-25 14" fill="#f8e6ee" stroke="#d9b1c3" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M92 73c3-3 6-3 9 0M139 73c3-3 6-3 9 0" stroke="#725367" stroke-width="2" stroke-linecap="round"/>
+    <path d="M116 83c2 2 6 2 8 0" stroke="#b7768e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M119 80c0 2 1 3 3 3" stroke="#d59aaa" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="86" cy="81" rx="6" ry="3.2" fill="#f3b8c7" opacity=".55"/>
+    <ellipse cx="154" cy="81" rx="6" ry="3.2" fill="#f3b8c7" opacity=".55"/>
+    <path d="M64 101c-8-1-13 5-10 11 3 6 10 4 13 0M170 101c8-1 13 5 10 11-3 6-10 4-13 0" fill="#fff8fb" stroke="#d9b1c3" stroke-width="1.5"/>
+    <path d="M108 118c6 4 16 4 22 0" stroke="#e2b3c4" stroke-width="2" stroke-linecap="round"/>
+    <path d="M173 128c7-2 13 2 15 8" stroke="#d9b1c3" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g fill="#e5a33f">
+    <path d="M192 47l2.2 6.2 6.5 1-5.1 4.3 1.5 6.4-5.7-3.6-5.7 3.6 1.5-6.4-5.1-4.3 6.5-1Z" opacity=".9"/>
+    <circle cx="51" cy="52" r="2.8" opacity=".65"/>
+    <circle cx="70" cy="35" r="1.8" opacity=".5"/>
+    <path d="M205 82l1.4 4 4.1.6-3.3 2.7 1 4-3.6-2.3-3.6 2.3 1-4-3.3-2.7 4.1-.6Z" opacity=".55"/>
+  </g>
+  <g stroke="#dca5b9" stroke-width="1.5" stroke-linecap="round" opacity=".65">
+    <path d="M36 93h13M32 101h9M199 113h15M205 121h9"/>
+  </g>
+</svg>

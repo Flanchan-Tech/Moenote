@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-scene="dawn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app">
+  <title>跨设备同步 · 萌记 Moenote</title>
+  <script src="js/core.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .sync-hero {
+      position: relative;
+      margin-top: 18px;
+      padding: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background:
+        radial-gradient(100% 110% at 100% 0%, rgba(255, 218, 233, 0.55), transparent 62%),
+        radial-gradient(90% 100% at 0% 100%, rgba(178, 207, 246, 0.4), transparent 60%),
+        var(--paper);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    }
+
+    .sync-orbit {
+      position: absolute;
+      top: -46px;
+      right: -42px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px dashed color-mix(in srgb, var(--primary-deep) 26%, transparent);
+      pointer-events: none;
+    }
+
+    .sync-orbit::before {
+      position: absolute;
+      inset: 26px;
+      border: 1px solid color-mix(in srgb, var(--primary-deep) 16%, transparent);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .sync-orbit__core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      width: 72px;
+      height: 72px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.46);
+      border-radius: 24px;
+      color: var(--ink-inverse);
+      background: linear-gradient(145deg, var(--primary-deep), color-mix(in srgb, var(--primary-deep) 70%, #081b18));
+      box-shadow: 0 12px 26px color-mix(in srgb, var(--primary-deep) 30%, transparent);
+      transform: translate(-50%, -50%) rotate(8deg);
+    }
+
+    .sync-orbit__core .icon {
+      width: 34px;
+      height: 34px;
+      transform: rotate(-8deg);
+    }
+
+    .sync-orbit__dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--glass-solid);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 2px 5px rgba(35, 52, 46, 0.15);
+    }
+
+    .sync-orbit__dot--a { top: 28px; left: 48px; }
+    .sync-orbit__dot--b { right: 30px; bottom: 46px; background: var(--sky); }
+    .sync-orbit__dot--c { bottom: 24px; left: 38px; background: var(--matcha); }
+
+    .sync-hero__content {
+      position: relative;
+      max-width: 62%;
+    }
+
+    .sync-hero__eyebrow {
+      color: var(--primary-deep);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.14em;
+    }
+
+    .sync-hero__title {
+      margin-top: 4px;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .sync-hero__last {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .sync-hero__actions {
+      display: flex;
+      margin-top: 17px;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .sync-hero__actions .btn {
+      min-height: 46px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .sync-hero__status {
+      display: inline-flex;
+      min-height: 30px;
+      padding: 0 9px;
+      flex: none;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--line-faint);
+      border-radius: 999px;
+      color: var(--success);
+      background: var(--subtle-bg);
+      font-size: 10px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .sync-hero__status i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 14%, transparent);
+    }
+
+    .sync-hero__status.is-off {
+      color: var(--faint);
+    }
+
+    .sync-hero__auto {
+      display: flex;
+      margin-top: 14px;
+      padding-top: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px dashed var(--line-strong);
+    }
+
+    .sync-hero__auto-text {
+      display: grid;
+      gap: 1px;
+    }
+
+    .sync-hero__auto-text strong {
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .sync-hero__auto-text span {
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .sync-stats {
+      display: grid;
+      margin-top: 11px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sync-stat {
+      display: flex;
+      padding: 13px 14px;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sync-stat__icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: none;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+    }
+
+    .sync-stat__icon .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .sync-stat__text {
+      display: grid;
+      gap: 1px;
+    }
+
+    .sync-stat__text strong {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sync-stat__text span {
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .sync-panel {
+      margin-top: 11px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    }
+
+    .sync-panel__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sync-panel__title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .sync-panel__sub {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .qr-card__body {
+      display: flex;
+      margin-top: 14px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .qr-frame {
+      display: grid;
+      width: 145px;
+      height: 145px;
+      padding: 9px;
+      flex: none;
+      place-items: center;
+      border: 1px solid var(--line-faint);
+      border-radius: 16px;
+      background: #fffdfd;
+      box-shadow: inset 0 0 0 4px rgba(246, 255, 250, 0.85), 0 6px 16px rgba(35, 52, 46, 0.08);
+    }
+
+    .qr-grid {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      grid-template-columns: repeat(21, minmax(0, 1fr));
+      grid-template-rows: repeat(21, minmax(0, 1fr));
+      gap: 1px;
+      background: #fffdfd;
+    }
+
+    .qr-grid i {
+      border-radius: 0.7px;
+      background: transparent;
+    }
+
+    .qr-grid i.is-on {
+      background: #352a42;
+    }
+
+    .qr-info {
+      display: grid;
+      min-width: 0;
+      flex: 1;
+      gap: 9px;
+    }
+
+    .qr-info__label {
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+    }
+
+    .qr-code {
+      display: flex;
+      padding: 7px 9px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      background: var(--subtle-bg);
+    }
+
+    .qr-code strong {
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+    }
+
+    .qr-code__copy {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: none;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+    }
+
+    .qr-code__copy .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .device-list {
+      display: grid;
+      margin-top: 12px;
+      gap: 5px;
+    }
+
+    .device-row {
+      display: flex;
+      min-height: 58px;
+      padding: 8px 4px;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid var(--line-faint);
+    }
+
+    .device-row:first-child {
+      border-top: 0;
+    }
+
+    .device-row__icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--device-color, var(--primary-deep));
+      background: color-mix(in srgb, var(--device-color, var(--primary)) 13%, transparent);
+    }
+
+    .device-row__icon .icon {
+      width: 19px;
+      height: 19px;
+    }
+
+    .device-row__info {
+      display: grid;
+      min-width: 0;
+      flex: 1;
+      gap: 1px;
+    }
+
+    .device-row__name {
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .device-row__meta {
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .device-row__badge {
+      padding: 3px 8px;
+      flex: none;
+      border-radius: 999px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .device-row__badge--paired {
+      color: var(--matcha);
+      background: rgba(108, 154, 119, 0.12);
+    }
+
+    .encryption-card {
+      display: flex;
+      margin-top: 11px;
+      padding: 15px 17px;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--subtle-bg);
+    }
+
+    .encryption-card__icon {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: none;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--matcha);
+      background: rgba(108, 154, 119, 0.14);
+    }
+
+    .encryption-card__icon .icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .encryption-card__text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .encryption-card__text strong {
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .encryption-card__text p {
+      margin-top: 2px;
+      color: var(--faint);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 390px) {
+      .sync-hero__content {
+        max-width: 72%;
+      }
+    }
+
+    .sync-spin .icon {
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body data-page="sync" data-page-title="navSync">
+  <div class="scene" aria-hidden="true">
+    <img class="scene__art scene__art--base" src="assets/scene.svg" alt="">
+    <img class="scene__art scene__art--slot" data-scene-slot="utility" src="assets/writing-bg.jpg" alt="">
+    <div class="scene__custom"></div>
+    <div class="scene__wash"></div>
+    <div class="scene__grain"></div>
+  </div>
+
+  <c-topbar></c-topbar>
+  <c-drawer></c-drawer>
+
+  <main class="app-main">
+    <div class="page-head">
+      <p class="page-kicker">ONE LITTLE CLOUD</p>
+      <h1 class="page-title" data-i18n="syncTitle">跨设备同步</h1>
+      <p class="page-sub" data-i18n="syncSub">让每一页笔记，在所有设备上轻轻同步。</p>
+    </div>
+
+    <section class="sync-hero">
+      <div class="sync-orbit" aria-hidden="true">
+        <span class="sync-orbit__core"><svg class="icon" aria-hidden="true"><use href="icons.svg#sync"></use></svg></span>
+        <i class="sync-orbit__dot sync-orbit__dot--a"></i>
+        <i class="sync-orbit__dot sync-orbit__dot--b"></i>
+        <i class="sync-orbit__dot sync-orbit__dot--c"></i>
+      </div>
+      <div class="sync-hero__content">
+        <p class="sync-hero__eyebrow">MOENOTE CLOUD</p>
+        <h2 class="sync-hero__title" id="sync-title">所有笔记都已同步</h2>
+        <p class="sync-hero__last" id="sync-last">上次同步 · 18:20</p>
+        <div class="sync-hero__actions">
+          <button class="btn btn-primary" id="sync-now" type="button">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#sync"></use></svg>
+            <span data-i18n="syncNow">立即同步</span>
+          </button>
+          <span class="sync-hero__status" id="sync-status"><i></i><span id="sync-status-text" data-i18n="syncOn">自动同步已开启</span></span>
+        </div>
+        <div class="sync-hero__auto">
+          <span class="sync-hero__auto-text">
+            <strong data-i18n="autoSync">自动同步</strong>
+            <span id="sync-auto-desc" data-i18n="syncOn">自动同步已开启</span>
+          </span>
+          <label class="switch">
+            <input type="checkbox" id="auto-sync" checked>
+            <span class="switch__track"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div class="sync-stats">
+      <div class="sync-stat">
+        <span class="sync-stat__icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#notes"></use></svg></span>
+        <span class="sync-stat__text"><strong id="synced-notes">6</strong><span data-i18n="syncedNotes">已同步笔记</span></span>
+      </div>
+      <div class="sync-stat">
+        <span class="sync-stat__icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#folder"></use></svg></span>
+        <span class="sync-stat__text"><strong id="synced-files">4</strong><span data-i18n="syncedFiles">已同步文件</span></span>
+      </div>
+    </div>
+
+    <section class="sync-panel">
+      <div class="sync-panel__head">
+        <div>
+          <h2 class="sync-panel__title" data-i18n="qrTitle">在新设备上扫码配对</h2>
+          <p class="sync-panel__sub" data-i18n="qrHint">用相机扫描二维码，或输入配对码 MOE-2026</p>
+        </div>
+        <span class="sync-hero__status"><i></i><span data-i18n="paired">已配对</span></span>
+      </div>
+      <div class="qr-card__body">
+        <div class="qr-frame" aria-label="配对二维码">
+          <div class="qr-grid" id="qr-grid"></div>
+        </div>
+        <div class="qr-info">
+          <p class="qr-info__label" data-i18n="pairCode">配对码</p>
+          <div class="qr-code">
+            <strong>MOE-2026</strong>
+            <button class="qr-code__copy" id="copy-code" type="button" aria-label="复制配对码">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#copy"></use></svg>
+            </button>
+          </div>
+          <p class="qr-info__label" data-i18n="encryptionDesc">笔记内容在离开设备前完成加密，服务器也读不到。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sync-panel">
+      <div class="sync-panel__head">
+        <h2 class="sync-panel__title" data-i18n="devices">我的设备</h2>
+        <span class="section-note" id="device-count">3</span>
+      </div>
+      <div class="device-list" id="device-list"></div>
+    </section>
+
+    <div class="encryption-card">
+      <span class="encryption-card__icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#lock"></use></svg></span>
+      <div class="encryption-card__text">
+        <strong data-i18n="encryption">端到端加密</strong>
+        <p data-i18n="encryptionDesc">笔记内容在离开设备前完成加密，服务器也读不到。</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/sync.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Android build outputs and generated web bundle
+android-shell/build/
+android-shell/assets/web/
+android-shell/debug.keystore
+*.keystore
+*.jks
+*.apk
+*.aab
+
+# Local test artifacts / screenshots captured on device
+app/android/
+app/tsconfig.tsbuildinfo
+app/.next/
+app/out/
+
+# Internal/editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example

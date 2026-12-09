@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 915" preserveAspectRatio="xMidYMid slice" role="img" aria-label="暮色中的富士山、鸟居与樱花">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9d9e7"/>
+      <stop offset=".28" stop-color="#f7d2e1"/>
+      <stop offset=".52" stop-color="#ecd5ed"/>
+      <stop offset=".72" stop-color="#cdddf8"/>
+      <stop offset="1" stop-color="#b9cdef"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff9e8" stop-opacity=".98"/>
+      <stop offset=".4" stop-color="#ffe9c8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffd9c6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="farMountain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3acd8" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#8f8ec2" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="fuji" x1=".5" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#7b7fb4"/>
+      <stop offset=".32" stop-color="#8a8fc1"/>
+      <stop offset="1" stop-color="#676f9f"/>
+    </linearGradient>
+    <linearGradient id="fujiShade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5e6798" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#9a9dcc" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="snow" x1=".5" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#fffaf9"/>
+      <stop offset="1" stop-color="#eee6f4"/>
+    </linearGradient>
+    <linearGradient id="lake" x1=".5" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#dfe4f7"/>
+      <stop offset=".22" stop-color="#cfd9f0"/>
+      <stop offset=".58" stop-color="#c4cdea"/>
+      <stop offset="1" stop-color="#aab7d9"/>
+    </linearGradient>
+    <linearGradient id="waterWarm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd9e4" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#ffd3df" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffd9e4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="branch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b3a4c"/>
+      <stop offset="1" stop-color="#7a4d61"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="haze" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <g id="blossom">
+      <circle cx="0" cy="-5.2" r="4.1" fill="#ffdce8"/>
+      <circle cx="4.9" cy="-1.6" r="4.1" fill="#ffd3e2"/>
+      <circle cx="3" cy="4.2" r="4.1" fill="#ffdce8"/>
+      <circle cx="-3" cy="4.2" r="4.1" fill="#ffd3e2"/>
+      <circle cx="-4.9" cy="-1.6" r="4.1" fill="#ffdce8"/>
+      <circle cx="0" cy="0" r="2.1" fill="#f4b3c9"/>
+      <circle cx="0" cy="0" r=".9" fill="#fff4d8"/>
+    </g>
+    <g id="petal">
+      <path d="M0 0c2.2-2.8 5-2.8 6.2-.3 1.2 2.6-1 5-4.2 6C.1 4.5-1.4 2.1 0 0Z" fill="#ffd3e1"/>
+    </g>
+  </defs>
+
+  <rect width="412" height="915" fill="url(#sky)"/>
+
+  <!-- evening glow -->
+  <circle cx="302" cy="250" r="172" fill="url(#sunGlow)"/>
+  <circle cx="302" cy="250" r="47" fill="#fff2d6" opacity=".92"/>
+  <circle cx="302" cy="250" r="61" fill="none" stroke="#fff6e7" stroke-width="1.2" opacity=".35"/>
+
+  <!-- thin clouds -->
+  <g opacity=".62" filter="url(#soft)">
+    <ellipse cx="92" cy="196" rx="104" ry="13" fill="#fff6f8"/>
+    <ellipse cx="286" cy="148" rx="86" ry="9" fill="#fff7f6"/>
+    <ellipse cx="216" cy="322" rx="132" ry="12" fill="#f8e6f2"/>
+    <ellipse cx="58" cy="374" rx="92" ry="9" fill="#fff5f8" opacity=".72"/>
+    <ellipse cx="344" cy="410" rx="104" ry="10" fill="#f4e4f3" opacity=".66"/>
+  </g>
+
+  <!-- distant ridge -->
+  <path d="M-20 528 52 454l52 37 45-64 62 50 53-38 48 55 54-31 73 57v70H-20Z" fill="url(#farMountain)" filter="url(#haze)"/>
+  <path d="M-30 545 44 492l48 26 38-42 60 44 55-32 41 39 48-20 78 49v72H-30Z" fill="#9694c7" opacity=".28" filter="url(#haze)"/>
+
+  <!-- Fuji -->
+  <path d="M-8 610 68 494c17-26 26-42 45-62 18-19 34-45 47-66 7-11 12-16 17-16 7 0 14 12 22 25 12 21 28 41 49 64 22 23 39 48 58 79l19 92Z" fill="url(#fuji)"/>
+  <path d="M148 398c9-12 17-23 24-31 7-11 12-16 17-16 7 0 14 12 22 25 7 12 16 24 26 37-10-2-19 1-29 8-8 6-16 4-23-3-8-8-15-9-24-3-7 4-13 2-19-4Z" fill="url(#snow)"/>
+  <path d="M118 478c11-21 26-42 42-60l7 9c-15 17-27 37-35 57ZM266 481c14 18 26 37 35 54l-9 5c-9-18-20-35-33-51Z" fill="#f6eef8" opacity=".55"/>
+  <path d="M206 328c-5 26-2 47 10 68 7 12 2 24-9 32-13 10-26 9-36 19-12 12-22 30-30 49l-8 30 84 2 31-22c-14-17-24-36-29-57-7-32 3-54-13-121Z" fill="url(#fujiShade)" opacity=".55"/>
+
+  <!-- lake -->
+  <path d="M0 600h412v315H0Z" fill="url(#lake)"/>
+  <path d="M0 631h412v18H0Z" fill="#ffd9e6" opacity=".18"/>
+  <path d="M0 680h412v8H0Z" fill="#fff" opacity=".14"/>
+  <path d="M0 745h412v12H0Z" fill="#fff" opacity=".1"/>
+  <path d="M0 612c78 10 144 12 220 4 84-9 146-10 192 1v54c-68-8-138-7-214 3-78 10-144 8-198-3Z" fill="url(#waterWarm)"/>
+
+  <!-- reflection of sun and Fuji -->
+  <g opacity=".2" filter="url(#haze)">
+    <path d="M140 620 206 600l74 20-36 18-72 3Z" fill="#6c73a4"/>
+    <rect x="278" y="618" width="50" height="106" rx="25" fill="#ffe8bf"/>
+  </g>
+
+  <!-- little shrine gate -->
+  <g opacity=".9">
+    <path d="M284 585c0-5 4-8 9-8h84c5 0 9 3 9 8s-4 9-9 9h-84c-5 0-9-4-9-9Z" fill="#c95f6c"/>
+    <path d="M278 595c0-4 4-7 8-7h98c4 0 8 3 8 7s-4 7-8 7h-98c-4 0-8-3-8-7Z" fill="#a84757"/>
+    <path d="M296 604h10v99h-10zM355 604h10v99h-10z" fill="#c95f6c"/>
+    <path d="M301 604h5v99h-5zM360 604h5v99h-5z" fill="#e77e87" opacity=".65"/>
+    <path d="M312 598h40v11h-40z" fill="#b15160"/>
+    <path d="M292 703h18v6h-18zM348 703h24v6h-24z" fill="#82485b" opacity=".55"/>
+  </g>
+
+  <!-- far shore -->
+  <path d="M0 700c54-16 94-13 144-4 34 6 57 4 86-2 57-13 112-8 182 11v38H0Z" fill="#8e9ac3" opacity=".3" filter="url(#haze)"/>
+  <path d="M0 716c50-10 89-7 136 0 32 5 58 2 89-3 52-8 108-3 187 13v23H0Z" fill="#727fa9" opacity=".26" filter="url(#haze)"/>
+
+  <!-- foreground water ripples -->
+  <g stroke="#fff" stroke-linecap="round" opacity=".34">
+    <path d="M32 775h58" stroke-width="1.4"/>
+    <path d="M126 806h36" stroke-width="1.1"/>
+    <path d="M268 792h54" stroke-width="1.2"/>
+    <path d="M74 852h42" stroke-width="1.1"/>
+    <path d="M304 858h66" stroke-width="1.3"/>
+    <path d="M182 884h30" stroke-width="1"/>
+  </g>
+  <g stroke="#ffd6e2" stroke-linecap="round" opacity=".38">
+    <path d="M232 744h50" stroke-width="1.4"/>
+    <path d="M192 768h30" stroke-width="1"/>
+    <path d="M342 736h26" stroke-width="1"/>
+  </g>
+
+  <!-- sakura branch, upper left -->
+  <g>
+    <path d="M-14 28c42 14 71 36 96 64 18 20 41 35 67 42" fill="none" stroke="url(#branch)" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M40 52c22 2 38 11 53 27M83 91c-2-24 5-42 18-56M104 108c19 6 33 18 42 34M67 73c-20-3-34-9-48-20" fill="none" stroke="url(#branch)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M28 44c-11 4-21 12-27 23M126 101c-1 15 4 27 13 37" fill="none" stroke="#6b4157" stroke-width="2" stroke-linecap="round"/>
+    <g>
+      <use href="#blossom" transform="translate(18 45) scale(1.32) rotate(-12)"/>
+      <use href="#blossom" transform="translate(38 54) scale(1.05) rotate(16)"/>
+      <use href="#blossom" transform="translate(58 74) scale(1.46) rotate(-8)"/>
+      <use href="#blossom" transform="translate(78 94) scale(1.05) rotate(20)"/>
+      <use href="#blossom" transform="translate(96 103) scale(1.3) rotate(-16)"/>
+      <use href="#blossom" transform="translate(112 108) scale(.9) rotate(10)"/>
+      <use href="#blossom" transform="translate(128 123) scale(1.2) rotate(-4)"/>
+      <use href="#blossom" transform="translate(145 134) scale(1.45) rotate(14)"/>
+      <use href="#blossom" transform="translate(161 144) scale(1) rotate(-20)"/>
+      <use href="#blossom" transform="translate(50 100) scale(.9) rotate(8)"/>
+      <use href="#blossom" transform="translate(93 66) scale(1.18) rotate(-14)"/>
+      <use href="#blossom" transform="translate(117 82) scale(.88) rotate(18)"/>
+      <use href="#blossom" transform="translate(150 111) scale(.82) rotate(-6)"/>
+      <use href="#blossom" transform="translate(38 75) scale(.7) rotate(24)"/>
+    </g>
+    <g fill="#f8bcd0" opacity=".85">
+      <circle cx="60" cy="126" r="1.5"/><circle cx="88" cy="137" r="1.2"/><circle cx="116" cy="146" r="1.6"/><circle cx="147" cy="160" r="1.1"/>
+    </g>
+  </g>
+
+  <!-- sakura sprig, upper right -->
+  <g opacity=".82">
+    <path d="M430 96c-38 6-68 24-96 56-18 21-38 35-62 43" fill="none" stroke="#6c4258" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M388 116c-12 18-28 28-48 32M354 136c-2 14-8 24-18 32" fill="none" stroke="#7a4b60" stroke-width="2" stroke-linecap="round"/>
+    <use href="#blossom" transform="translate(400 112) scale(1.1) rotate(20)"/>
+    <use href="#blossom" transform="translate(378 128) scale(.86) rotate(-8)"/>
+    <use href="#blossom" transform="translate(350 140) scale(1.05) rotate(8)"/>
+    <use href="#blossom" transform="translate(326 158) scale(.78) rotate(-18)"/>
+    <use href="#blossom" transform="translate(368 156) scale(.95) rotate(28)"/>
+  </g>
+
+  <!-- floating petals -->
+  <g opacity=".82">
+    <use href="#petal" transform="translate(286 300) rotate(28) scale(1.25)"/>
+    <use href="#petal" transform="translate(204 356) rotate(-16) scale(.9)"/>
+    <use href="#petal" transform="translate(336 386) rotate(42) scale(.8)"/>
+    <use href="#petal" transform="translate(56 452) rotate(12) scale(1.05)"/>
+    <use href="#petal" transform="translate(378 476) rotate(-24) scale(.85)"/>
+    <use href="#petal" transform="translate(164 520) rotate(32) scale(.75)"/>
+    <use href="#petal" transform="translate(260 560) rotate(-8) scale(1.1)"/>
+    <use href="#petal" transform="translate(88 636) rotate(18) scale(.85)"/>
+    <use href="#petal" transform="translate(316 680) rotate(-34) scale(.72)"/>
+  </g>
+
+  <!-- tiny fireflies / glints -->
+  <g fill="#fff7d8">
+    <circle cx="62" cy="248" r="1.1" opacity=".7"/>
+    <circle cx="138" cy="188" r=".8" opacity=".5"/>
+    <circle cx="238" cy="236" r=".9" opacity=".65"/>
+    <circle cx="368" cy="322" r="1" opacity=".55"/>
+    <circle cx="26" cy="560" r=".9" opacity=".45"/>
+    <circle cx="388" cy="612" r=".8" opacity=".4"/>
+  </g>
+
+  <!-- bottom veil -->
+  <rect y="760" width="412" height="155" fill="url(#waterWarm)" opacity=".2"/>
+</svg>

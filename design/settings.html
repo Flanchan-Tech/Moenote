@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-scene="dawn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app">
+  <title>设置 · 萌记 Moenote</title>
+  <script src="js/core.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .settings-stack {
+      display: grid;
+      min-width: 0;
+      margin-top: 18px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .settings-card {
+      min-width: 0;
+      max-width: 100%;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    }
+
+    .settings-card__head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .settings-card__icon {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: none;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+    }
+
+    .settings-card__icon .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .settings-card__heading {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .settings-card__title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .settings-card__sub {
+      margin-top: 1px;
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .settings-row {
+      display: flex;
+      min-width: 0;
+      min-height: 58px;
+      padding: 9px 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line-faint);
+    }
+
+    .settings-row:first-of-type {
+      border-top: 0;
+    }
+
+    .settings-row--block {
+      display: block;
+      padding: 12px 0 4px;
+    }
+
+    .settings-row__label {
+      display: grid;
+      min-width: 0;
+      gap: 2px;
+    }
+
+    .settings-row__label strong {
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .settings-row__label span {
+      color: var(--faint);
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .settings-row__control {
+      flex: none;
+    }
+
+    .profile-row {
+      display: flex;
+      padding: 8px 0 4px;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .profile-avatar {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      flex: none;
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff8ec, rgba(255, 255, 255, 0.22) 46%, #e7b07c);
+      box-shadow: 0 8px 20px rgba(66, 55, 42, 0.16);
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .avatar-change {
+      position: absolute;
+      right: -7px;
+      bottom: -6px;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--glass-solid);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .avatar-change::before {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--glass-solid);
+      border-radius: 50%;
+      background: var(--primary-deep);
+      content: "";
+    }
+
+    .avatar-change .icon {
+      position: relative;
+      z-index: 1;
+      width: 13px;
+      height: 13px;
+    }
+
+    .avatar-change input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .profile-fields {
+      display: grid;
+      min-width: 0;
+      flex: 1;
+      gap: 5px;
+    }
+
+    .profile-fields label {
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .profile-name {
+      width: 100%;
+      height: 44px;
+      padding: 0 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      outline: none;
+      color: var(--ink);
+      background: var(--field-bg);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .profile-name:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-softer);
+    }
+
+    .theme-swatches {
+      display: flex;
+      margin-top: 7px;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+
+    .theme-swatch {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      place-items: center;
+      border: 1.5px solid transparent;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .theme-swatch > span:not(.theme-swatch__rainbow) {
+      display: block;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--swatch);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 3px 8px rgba(52, 66, 59, 0.13);
+    }
+
+    .theme-swatch .icon {
+      display: none;
+      width: 14px;
+      height: 14px;
+      color: #fff;
+    }
+
+    .theme-swatch[aria-pressed="true"] {
+      border-color: var(--swatch);
+      background: color-mix(in srgb, var(--swatch) 10%, transparent);
+    }
+
+    .theme-swatch[aria-pressed="true"] .icon {
+      display: block;
+    }
+
+    .theme-swatch--custom {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .theme-swatch__rainbow {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(#e26b6b, #e2c05d, #55a978, #52a7c9, #9a83d4, #e26b6b);
+      box-shadow: 0 3px 8px rgba(64, 77, 70, 0.15);
+    }
+
+    .theme-swatch__rainbow > span {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      border-radius: 50%;
+      background: var(--swatch);
+    }
+
+    .theme-swatch--custom input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      opacity: 0;
+    }
+
+    .theme-swatch--custom[aria-pressed="true"] {
+      border-color: var(--primary-deep);
+    }
+
+    .theme-swatch--custom .icon {
+      color: #fff;
+      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.6));
+    }
+
+    .accent-hint {
+      margin-top: 5px;
+    }
+
+    .theme-presets {
+      display: grid;
+      margin-top: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .theme-preset {
+      position: relative;
+      display: block;
+      padding: 0;
+      overflow: hidden;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 16px;
+      background: var(--subtle-bg);
+      text-align: left;
+      transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .theme-preset:active {
+      transform: scale(0.985);
+    }
+
+    .theme-preset__art {
+      position: relative;
+      display: block;
+      height: 66px;
+      overflow: hidden;
+      background: var(--subtle-bg);
+    }
+
+    .theme-preset__art::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+    }
+
+    .theme-preset__art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+    }
+
+    .theme-preset--moe .theme-preset__art img {
+      object-position: 50% 74%;
+    }
+
+    .theme-preset__img--night {
+      filter: brightness(0.5) saturate(0.72) hue-rotate(22deg);
+    }
+
+    .theme-preset--night .theme-preset__art::after {
+      background: linear-gradient(180deg, rgba(74, 46, 105, 0.08), rgba(17, 10, 30, 0.48));
+    }
+
+    .theme-preset__img--mist {
+      filter: brightness(1.04) saturate(0.86);
+    }
+
+    .theme-preset--mist .theme-preset__art::after {
+      background: linear-gradient(180deg, rgba(255, 245, 247, 0.06), rgba(255, 224, 235, 0.24));
+    }
+
+    .theme-preset__meta {
+      display: grid;
+      padding: 6px 8px 8px;
+      gap: 1px;
+    }
+
+    .theme-preset__meta strong {
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .theme-preset__meta small {
+      color: var(--faint);
+      font-size: 10px;
+      line-height: 1.2;
+    }
+
+    .theme-preset__check {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--ink-inverse);
+      background: var(--primary-deep);
+      box-shadow: 0 2px 7px rgba(22, 50, 43, 0.2);
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease-spring);
+    }
+
+    .theme-preset__check .icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    .theme-preset[aria-pressed="true"] {
+      border-color: var(--primary-deep);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .theme-preset[aria-pressed="true"] .theme-preset__check {
+      opacity: 1;
+      transform: none;
+    }
+
+    .theme-uploads {
+      display: grid;
+      margin-top: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .theme-upload {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px dashed var(--line-strong);
+      border-radius: 14px;
+      background: var(--subtle-bg);
+      cursor: pointer;
+    }
+
+    .theme-upload__preview {
+      display: grid;
+      height: 78px;
+      place-items: center;
+      color: var(--faint);
+      background-position: 50% 70%;
+      background-size: cover;
+    }
+
+    .theme-upload__preview .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .theme-upload.has-image .theme-upload__preview {
+      color: transparent;
+    }
+
+    .theme-upload.has-image {
+      border-style: solid;
+      border-color: var(--line);
+    }
+
+    .theme-upload__label {
+      overflow: hidden;
+      padding: 5px 8px 0;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .theme-upload__scope {
+      padding: 1px 8px 0;
+      color: var(--faint);
+      font-size: 10px;
+      line-height: 1.35;
+    }
+
+    .theme-upload__badge {
+      padding: 2px 8px 7px;
+      color: var(--primary-deep);
+      font-size: 10px;
+      line-height: 1.3;
+    }
+
+    .theme-upload input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      opacity: 0;
+    }
+
+    .theme-upload-hint {
+      margin-top: 7px;
+    }
+
+    .theme-custom-actions {
+      display: flex;
+      margin-top: 8px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-custom-actions .btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .theme-custom-state {
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .glass-control {
+      display: flex;
+      margin-top: 10px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .glass-range {
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      flex: 1;
+      accent-color: var(--primary-deep);
+      cursor: pointer;
+    }
+
+    .glass-range::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary-deep) 0%, var(--primary-deep) var(--fill, 55%), var(--line-strong) var(--fill, 55%), var(--line-strong) 100%);
+    }
+
+    .glass-range::-webkit-slider-thumb {
+      width: 20px;
+      height: 20px;
+      margin-top: -7.5px;
+      border: 3px solid var(--glass-solid);
+      border-radius: 50%;
+      background: var(--primary-deep);
+      box-shadow: 0 2px 7px rgba(65, 38, 78, 0.24);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .glass-range::-moz-range-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--line-strong);
+    }
+
+    .glass-range::-moz-range-progress {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--primary-deep);
+    }
+
+    .glass-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border: 3px solid var(--glass-solid);
+      border-radius: 50%;
+      background: var(--primary-deep);
+    }
+
+    .glass-value {
+      min-width: 66px;
+      padding: 5px 8px;
+      border: 1px solid var(--line-faint);
+      border-radius: 9px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+      font-size: 10px;
+      font-weight: 650;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .settings-select {
+      min-width: 138px;
+      max-width: 180px;
+      height: 44px;
+      min-height: 44px;
+      font-size: 12px;
+    }
+
+    .settings-card--about {
+      background:
+        radial-gradient(110% 100% at 100% 0%, rgba(255, 220, 234, 0.4), transparent 58%),
+        var(--paper);
+    }
+
+    .about-link {
+      display: inline-flex;
+      min-height: 44px;
+      padding: 0 11px;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--line-faint);
+      border-radius: 11px;
+      color: var(--primary-deep);
+      background: var(--subtle-bg);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .about-link .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .about-version {
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .about-foot {
+      display: flex;
+      margin-top: 12px;
+      padding-top: 11px;
+      align-items: center;
+      gap: 6px;
+      border-top: 1px dashed var(--line-strong);
+      color: var(--faint);
+      font-size: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .about-foot .icon {
+      width: 12px;
+      height: 12px;
+      color: var(--primary);
+    }
+
+    :root[data-theme="dark"] .theme-swatch span {
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body data-page="settings" data-page-title="navSettings">
+  <div class="scene" aria-hidden="true">
+    <img class="scene__art scene__art--base" src="assets/scene.svg" alt="">
+    <img class="scene__art scene__art--slot" data-scene-slot="writing" src="assets/writing-bg.jpg" alt="">
+    <div class="scene__custom"></div>
+    <div class="scene__wash"></div>
+    <div class="scene__grain"></div>
+  </div>
+
+  <c-topbar></c-topbar>
+  <c-drawer></c-drawer>
+
+  <main class="app-main">
+    <div class="page-head">
+      <p class="page-kicker">PREFERENCES</p>
+      <h1 class="page-title" data-i18n="settingsTitle">设置</h1>
+      <p class="page-sub" data-i18n="settingsSub">把萌记调成你喜欢的样子。</p>
+    </div>
+
+    <div class="settings-stack">
+      <section class="settings-card">
+        <div class="settings-card__head">
+          <span class="settings-card__icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#user"></use></svg></span>
+          <div class="settings-card__heading">
+            <h2 class="settings-card__title" data-i18n="profile">个人资料</h2>
+            <p class="settings-card__sub" data-i18n="profileHint">这是只属于你的萌记</p>
+          </div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-avatar">
+            <img data-avatar src="assets/moe-avatar.jpg" alt="萌奈的头像">
+            <label class="avatar-change" data-i18n-title="changeAvatar" title="更换头像">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#image"></use></svg>
+              <input id="avatar-input" type="file" accept="image/*" aria-label="更换头像">
+            </label>
+          </div>
+          <div class="profile-fields">
+            <label for="settings-name" data-i18n="displayName">昵称</label>
+            <input class="profile-name" id="settings-name" type="text" maxlength="16" autocomplete="off">
+            <span class="field-hint" data-i18n="displayNameHint">显示在顶栏和侧滑栏</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__head">
+          <span class="settings-card__icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#palette"></use></svg></span>
+          <div class="settings-card__heading">
+            <h2 class="settings-card__title" data-i18n="appearance">外观</h2>
+            <p class="settings-card__sub" data-i18n="appearanceHint">把界面调成喜欢的样子</p>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row__label">
+            <strong data-i18n="language">应用语言</strong>
+            <span>简体中文 / English</span>
+          </div>
+          <div class="segmented" id="language-segment">
+            <button type="button" data-lang="zh" aria-pressed="true" data-i18n="chinese">简体中文</button>
+            <button type="button" data-lang="en" aria-pressed="false" data-i18n="english">English</button>
+          </div>
+        </div>
+
+        <div class="settings-row settings-row--block">
+          <div class="settings-row__label">
+            <strong data-i18n="themePresets">主题预设</strong>
+            <span data-i18n="themePresetHint">三套完整主题，也可以上传自己的三张图片。</span>
+          </div>
+          <div class="theme-presets" id="theme-presets">
+            <button class="theme-preset theme-preset--moe" type="button" data-theme-preset="moe" aria-pressed="true">
+              <span class="theme-preset__art"><img src="assets/main-bg.jpg" alt=""></span>
+              <span class="theme-preset__meta">
+                <strong data-i18n="presetMoe">看板娘</strong>
+                <small data-i18n="presetMoeSub">青瓷 · 明亮</small>
+              </span>
+              <span class="theme-preset__check"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
+            </button>
+            <button class="theme-preset theme-preset--night" type="button" data-theme-preset="night" aria-pressed="false">
+              <span class="theme-preset__art"><img class="theme-preset__img--night" src="assets/scene.svg" alt=""></span>
+              <span class="theme-preset__meta">
+                <strong data-i18n="presetNight">夜樱</strong>
+                <small data-i18n="presetNightSub">深色 · 紫</small>
+              </span>
+              <span class="theme-preset__check"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
+            </button>
+            <button class="theme-preset theme-preset--mist" type="button" data-theme-preset="mist" aria-pressed="false">
+              <span class="theme-preset__art"><img class="theme-preset__img--mist" src="assets/scene.svg" alt=""></span>
+              <span class="theme-preset__meta">
+                <strong data-i18n="presetMist">晨雾</strong>
+                <small data-i18n="presetMistSub">浅色 · 粉</small>
+              </span>
+              <span class="theme-preset__check"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-row settings-row--block">
+          <div class="settings-row__label">
+            <strong data-i18n="themeColor">主题色</strong>
+          </div>
+          <div class="theme-swatches" id="theme-swatches">
+            <button class="theme-swatch" type="button" data-accent="teal" style="--swatch:#2e8b7e" aria-label="Moenote Teal" aria-pressed="true">
+              <span></span><svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+            </button>
+            <button class="theme-swatch" type="button" data-accent="sakura" style="--swatch:#d95484" aria-label="Sakura" aria-pressed="false">
+              <span></span><svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+            </button>
+            <button class="theme-swatch" type="button" data-accent="sky" style="--swatch:#4f8bc4" aria-label="Sky" aria-pressed="false">
+              <span></span><svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+            </button>
+            <button class="theme-swatch" type="button" data-accent="matcha" style="--swatch:#628f6d" aria-label="Matcha" aria-pressed="false">
+              <span></span><svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+            </button>
+            <button class="theme-swatch" type="button" data-accent="yuzu" style="--swatch:#c98228" aria-label="Yuzu" aria-pressed="false">
+              <span></span><svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+            </button>
+            <button class="theme-swatch" type="button" data-accent="lavender" style="--swatch:#8370c5" aria-label="Lavender" aria-pressed="false">
+              <span></span><svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+            </button>
+            <label class="theme-swatch theme-swatch--custom" id="custom-accent-swatch" style="--swatch:#2e8b7e" aria-pressed="false" data-i18n-title="customColor" title="自定义">
+              <span class="theme-swatch__rainbow"><span id="custom-accent-inner" style="--swatch:#2e8b7e"></span></span>
+              <input type="color" id="accent-color" value="#2e8b7e" data-i18n-aria-label="customColor" aria-label="自定义主题色">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+            </label>
+          </div>
+          <p class="field-hint accent-hint" data-i18n="accentHint">拖动色板自定义主题色，侧滑栏与看板娘会同步换色。</p>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row__label">
+            <strong data-i18n="darkMode">深色模式</strong>
+            <span data-i18n="darkModeHint">夜晚也可以用</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="switch__track"></span>
+          </label>
+        </div>
+
+        <div class="settings-row settings-row--block">
+          <div class="settings-row__label">
+            <strong data-i18n="customThemeImages">自定义主题图片</strong>
+            <span data-i18n="customThemeImagesHint">四张图分别用于：侧滑栏；新建笔记 / 文件 / 设置；主页 / 收藏；日程 / 同步。</span>
+          </div>
+          <div class="theme-uploads" id="theme-uploads">
+            <label class="theme-upload" data-upload-slot="drawer">
+              <span class="theme-upload__preview" id="upload-preview-drawer"><svg class="icon" aria-hidden="true"><use href="icons.svg#image-bg"></use></svg></span>
+              <span class="theme-upload__label" data-i18n="slotDrawer">侧滑栏</span>
+              <span class="theme-upload__scope" data-i18n="scopeDrawer">侧滑菜单</span>
+              <span class="theme-upload__badge" data-i18n="upload">上传</span>
+              <input type="file" accept="image/*" data-upload-input="drawer" aria-label="上传侧滑栏背景">
+            </label>
+            <label class="theme-upload" data-upload-slot="writing">
+              <span class="theme-upload__preview" id="upload-preview-writing"><svg class="icon" aria-hidden="true"><use href="icons.svg#image-bg"></use></svg></span>
+              <span class="theme-upload__label" data-i18n="slotWriting">笔记 / 文件 / 设置</span>
+              <span class="theme-upload__scope" data-i18n="scopeWriting">新建笔记、文件、设置</span>
+              <span class="theme-upload__badge" data-i18n="upload">上传</span>
+              <input type="file" accept="image/*" data-upload-input="writing" aria-label="上传笔记、文件和设置背景">
+            </label>
+            <label class="theme-upload" data-upload-slot="main">
+              <span class="theme-upload__preview" id="upload-preview-main"><svg class="icon" aria-hidden="true"><use href="icons.svg#image-bg"></use></svg></span>
+              <span class="theme-upload__label" data-i18n="slotMain">主页 / 收藏</span>
+              <span class="theme-upload__scope" data-i18n="scopeMain">主页、收藏</span>
+              <span class="theme-upload__badge" data-i18n="upload">上传</span>
+              <input type="file" accept="image/*" data-upload-input="main" aria-label="上传主页和收藏背景">
+            </label>
+            <label class="theme-upload" data-upload-slot="utility">
+              <span class="theme-upload__preview" id="upload-preview-utility"><svg class="icon" aria-hidden="true"><use href="icons.svg#image-bg"></use></svg></span>
+              <span class="theme-upload__label" data-i18n="slotUtility">日程 / 同步</span>
+              <span class="theme-upload__scope" data-i18n="scopeUtility">日程表、跨设备同步</span>
+              <span class="theme-upload__badge" data-i18n="upload">上传</span>
+              <input type="file" accept="image/*" data-upload-input="utility" aria-label="上传日程表和跨设备同步背景">
+            </label>
+          </div>
+          <p class="field-hint theme-upload-hint" data-i18n="customThemeHint">上传任意一张即进入自定义主题，主题色默认白色；缺少的页面会用第一张上传的图片补齐。</p>
+          <div class="theme-custom-actions">
+            <button class="btn btn-soft" id="apply-custom-theme" type="button">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+              <span data-i18n="applyCustom">应用自定义主题</span>
+            </button>
+            <span class="theme-custom-state" id="custom-theme-state" data-i18n="customThemeActive" hidden>自定义主题使用中</span>
+          </div>
+        </div>
+
+        <div class="settings-row settings-row--block">
+          <div class="settings-row__label">
+            <strong data-i18n="glass">磨玻璃强度</strong>
+            <span data-i18n="glassHint">数值越高，背景越朦胧</span>
+          </div>
+          <div class="glass-control">
+            <input class="glass-range" id="glass-range" type="range" min="0" max="40" step="1" value="22" aria-label="磨玻璃强度">
+            <span class="glass-value" id="glass-value">模糊 22px</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__head">
+          <span class="settings-card__icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#folder"></use></svg></span>
+          <div class="settings-card__heading">
+            <h2 class="settings-card__title" data-i18n="data">数据与存储</h2>
+            <p class="settings-card__sub" data-i18n="dataHint">选择导出的笔记放在哪里</p>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row__label">
+            <strong data-i18n="exportPath">导出笔记位置</strong>
+          </div>
+          <select class="select settings-select" id="export-path" aria-label="导出笔记位置">
+            <option value="downloads" data-i18n="exportPathDownloads">系统下载文件夹</option>
+            <option value="documents" data-i18n="exportPathDocuments">文档 / Moenote</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card__head">
+          <span class="settings-card__icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#cloud-sun"></use></svg></span>
+          <div class="settings-card__heading">
+            <h2 class="settings-card__title" data-i18n="weatherSettings">天气</h2>
+            <p class="settings-card__sub" data-i18n="weatherHint">天气卡片会使用这里的城市</p>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row__label">
+            <strong data-i18n="weatherCity">天气城市</strong>
+          </div>
+          <select class="select settings-select" id="weather-city" aria-label="天气城市">
+            <option value="tokyo" data-i18n="cityTokyo">东京</option>
+            <option value="shanghai" data-i18n="cityShanghai">上海</option>
+            <option value="kyoto" data-i18n="cityKyoto">京都</option>
+            <option value="osaka" data-i18n="cityOsaka">大阪</option>
+            <option value="sapporo" data-i18n="citySapporo">札幌</option>
+            <option value="hangzhou" data-i18n="cityHangzhou">杭州</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row__label">
+            <strong data-i18n="tempUnit">温度单位</strong>
+          </div>
+          <div class="segmented" id="temp-segment">
+            <button type="button" data-temp="c" aria-pressed="true" data-i18n="celsius">摄氏度</button>
+            <button type="button" data-temp="f" aria-pressed="false" data-i18n="fahrenheit">华氏度</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-card settings-card--about">
+        <div class="settings-card__head">
+          <span class="settings-card__icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#heart"></use></svg></span>
+          <div class="settings-card__heading">
+            <h2 class="settings-card__title" data-i18n="about">关于</h2>
+            <p class="settings-card__sub" data-i18n="aboutHint">关于萌记的一切</p>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row__label">
+            <strong data-i18n="version">软件版本</strong>
+          </div>
+          <span class="about-version">v1.0.0 · 2026.12</span>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row__label">
+            <strong data-i18n="github">GitHub 地址</strong>
+            <span>github.com/moenote</span>
+          </div>
+          <a class="about-link" href="https://github.com/moenote" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-right"></use></svg>
+            <span data-i18n="openLink">打开链接</span>
+          </a>
+        </div>
+        <div class="about-foot">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#sparkles"></use></svg>
+          <span data-i18n="madeWith">用一杯热可可和很多晚霞做成</span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="js/settings.js"></script>
+</body>
+</html>

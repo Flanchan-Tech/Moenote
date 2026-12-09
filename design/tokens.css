@@ -1,0 +1,201 @@
+/* ============================================================
+   萌记 Moenote · design tokens
+   青瓷与夕照 / 和纸玻璃 / 看板娘
+   ============================================================ */
+/* dsh-fonts: zcool-kuaile | 设计台字体库（SIL OFL 1.1，免费可商用），文件在 dsh-fonts/。这段由设计台管，别手改 */
+@font-face { font-family: "ZCOOL KuaiLe"; src: url("dsh-fonts/zcool-kuaile.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* /dsh-fonts */
+
+:root {
+  color-scheme: light;
+
+  --font-display: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-ui: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-reading: "Songti SC", "Noto Serif SC", "Yu Mincho", "STSong", serif;
+
+  --ink: #2f3533;
+  --ink-soft: #45504c;
+  --muted: #68736e;
+  --faint: #7b8681;
+  --ink-inverse: #fffaf2;
+
+  --primary: #2e8b7e;
+  --primary-deep: #1c5d53;
+  --primary-soft: rgba(46, 139, 126, 0.15);
+  --primary-softer: rgba(46, 139, 126, 0.08);
+  --accent: #e2a45d;
+  --sky: #6c9fca;
+  --matcha: #6c9a77;
+  --danger: #c4525c;
+  --success: #4f8f70;
+
+  --glass: rgba(255, 251, 244, 0.44);
+  --glass-mid: rgba(255, 251, 244, 0.64);
+  --glass-strong: rgba(255, 250, 242, 0.86);
+  --glass-solid: #fffaf2;
+  --glass-blur: 22px;
+  --glass-sat: 150%;
+  --line: rgba(255, 252, 246, 0.74);
+  --line-strong: rgba(67, 86, 79, 0.14);
+  --line-faint: rgba(67, 86, 79, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(42, 55, 50, 0.05), 0 5px 16px rgba(42, 55, 50, 0.075);
+  --shadow-md: 0 2px 4px rgba(42, 55, 50, 0.05), 0 14px 38px rgba(42, 55, 50, 0.13);
+  --shadow-lg: 0 8px 18px rgba(31, 44, 39, 0.1), 0 30px 80px rgba(31, 44, 39, 0.22);
+  --shadow-primary: 0 10px 24px rgba(29, 105, 94, 0.3);
+
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --text-2xs: 10px;
+  --text-xs: 12px;
+  --text-sm: 12px;
+  --text-base: 15px;
+  --text-md: 16px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 25px;
+  --text-3xl: 28px;
+
+  --status-h: 54px;
+  --bar-h: 66px;
+  --appbar-h: 120px;
+  --safe-bottom: 34px;
+
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-sheet: 320ms;
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-accent="sakura"] {
+  --primary: #d95484;
+  --primary-deep: #a92e5d;
+  --primary-soft: rgba(217, 84, 132, 0.14);
+  --primary-softer: rgba(217, 84, 132, 0.075);
+  --shadow-primary: 0 10px 24px rgba(196, 67, 115, 0.3);
+}
+
+:root[data-accent="sky"] {
+  --primary: #4f8bc4;
+  --primary-deep: #306b9e;
+  --primary-soft: rgba(79, 139, 196, 0.15);
+  --primary-softer: rgba(79, 139, 196, 0.08);
+  --shadow-primary: 0 10px 24px rgba(64, 119, 170, 0.3);
+}
+
+:root[data-accent="matcha"] {
+  --primary: #628f6d;
+  --primary-deep: #3f6b4b;
+  --primary-soft: rgba(98, 143, 109, 0.16);
+  --primary-softer: rgba(98, 143, 109, 0.08);
+  --shadow-primary: 0 10px 24px rgba(72, 115, 83, 0.3);
+}
+
+:root[data-accent="yuzu"] {
+  --primary: #c98228;
+  --primary-deep: #96601a;
+  --primary-soft: rgba(201, 130, 40, 0.16);
+  --primary-softer: rgba(201, 130, 40, 0.08);
+  --shadow-primary: 0 10px 24px rgba(168, 106, 28, 0.28);
+}
+
+:root[data-accent="lavender"] {
+  --primary: #8370c5;
+  --primary-deep: #5f4d9e;
+  --primary-soft: rgba(131, 112, 197, 0.16);
+  --primary-softer: rgba(131, 112, 197, 0.08);
+  --shadow-primary: 0 10px 24px rgba(105, 84, 175, 0.3);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ink: #f7f1e7;
+  --ink-soft: #e5ddd1;
+  --muted: #bbb2a6;
+  --faint: #9c9286;
+  --ink-inverse: #18211f;
+
+  --primary: #6fc8b8;
+  --primary-deep: #b6efe4;
+  --primary-soft: rgba(111, 200, 184, 0.2);
+  --primary-softer: rgba(111, 200, 184, 0.1);
+  --accent: #f0bd76;
+  --sky: #8cc4ea;
+  --matcha: #93c19e;
+  --danger: #ff8f96;
+  --success: #86c7a6;
+
+  --glass: rgba(24, 32, 30, 0.5);
+  --glass-mid: rgba(27, 36, 33, 0.68);
+  --glass-strong: rgba(25, 34, 31, 0.9);
+  --glass-solid: #1a2421;
+  --line: rgba(255, 255, 255, 0.13);
+  --line-strong: rgba(255, 255, 255, 0.19);
+  --line-faint: rgba(255, 255, 255, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22), 0 6px 18px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.25), 0 16px 44px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.35), 0 34px 90px rgba(0, 0, 0, 0.5);
+  --shadow-primary: 0 10px 26px rgba(67, 160, 145, 0.3);
+}
+
+:root[data-theme="dark"][data-accent="sakura"] {
+  --primary: #f080ad;
+  --primary-deep: #ffb3d0;
+  --primary-soft: rgba(240, 128, 173, 0.19);
+  --primary-softer: rgba(240, 128, 173, 0.1);
+  --shadow-primary: 0 10px 26px rgba(204, 74, 126, 0.3);
+}
+
+:root[data-theme="dark"][data-accent="sky"] {
+  --primary: #8bc5f0;
+  --primary-deep: #c1e2fb;
+  --primary-soft: rgba(139, 197, 240, 0.2);
+  --primary-softer: rgba(139, 197, 240, 0.1);
+}
+
+:root[data-theme="dark"][data-accent="matcha"] {
+  --primary: #9ccba7;
+  --primary-deep: #c9ebd0;
+  --primary-soft: rgba(156, 203, 167, 0.2);
+  --primary-softer: rgba(156, 203, 167, 0.1);
+}
+
+:root[data-theme="dark"][data-accent="yuzu"] {
+  --primary: #efb15b;
+  --primary-deep: #ffd89d;
+  --primary-soft: rgba(239, 177, 91, 0.2);
+  --primary-softer: rgba(239, 177, 91, 0.1);
+}
+
+:root[data-theme="dark"][data-accent="lavender"] {
+  --primary: #b6a4f0;
+  --primary-deep: #d8cdff;
+  --primary-soft: rgba(182, 164, 240, 0.2);
+  --primary-softer: rgba(182, 164, 240, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-sheet: 0ms;
+  }
+}

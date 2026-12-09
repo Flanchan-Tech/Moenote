@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-scene="dawn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app">
+  <title>提醒事项 · 萌记 Moenote</title>
+  <script src="js/core.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    body.page-reminders .app-main {
+      padding-bottom: calc(28px + var(--safe-bottom));
+    }
+
+    body.page-reminders .page-head {
+      margin-bottom: 10px;
+    }
+
+    body.page-reminders .section-head {
+      margin: 14px 2px 8px;
+    }
+
+    .sticky-grid {
+      display: grid;
+      margin-top: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sticky {
+      --sticky-bg: #ffe2e9;
+      --sticky-ink: #5b3542;
+      --sticky-tape: rgba(255, 255, 255, 0.5);
+      position: relative;
+      display: flex;
+      min-height: 140px;
+      padding: 10px 10px 7px;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 18px 18px 22px 18px;
+      color: var(--sticky-ink);
+      background:
+        linear-gradient(165deg, rgba(255, 255, 255, 0.3), transparent 36%),
+        var(--sticky-bg);
+      box-shadow: 0 7px 18px rgba(72, 45, 78, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transform: rotate(-0.55deg);
+    }
+
+    .sticky:nth-child(even) {
+      transform: rotate(0.45deg);
+    }
+
+    .sticky:nth-child(3n) {
+      transform: rotate(0.2deg);
+    }
+
+    .sticky::before {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 48px;
+      height: 14px;
+      background: var(--sticky-tape);
+      box-shadow: 0 2px 4px rgba(55, 32, 60, 0.06);
+      transform: translateX(-50%) rotate(-1.5deg);
+      content: "";
+    }
+
+    .sticky::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, transparent 48%, rgba(255, 255, 255, 0.35) 50%);
+      border-radius: 0 0 20px 0;
+      content: "";
+    }
+
+    .sticky[data-color="rose"] { --sticky-bg: #ffe0e8; --sticky-ink: #5d3543; }
+    .sticky[data-color="sky"] { --sticky-bg: #dcebf9; --sticky-ink: #2e465c; }
+    .sticky[data-color="matcha"] { --sticky-bg: #dcefdc; --sticky-ink: #354b38; }
+    .sticky[data-color="yuzu"] { --sticky-bg: #ffedc4; --sticky-ink: #59452a; }
+    .sticky[data-color="lavender"] { --sticky-bg: #e7ddf9; --sticky-ink: #463759; }
+    .sticky[data-color="peach"] { --sticky-bg: #ffe3d3; --sticky-ink: #5e3c30; }
+    .sticky[data-color="mint"] { --sticky-bg: #d9f0e8; --sticky-ink: #2f4c45; }
+    .sticky[data-color="sand"] { --sticky-bg: #f0e8d8; --sticky-ink: #4d4131; }
+
+    .sticky__top {
+      display: flex;
+      min-height: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sticky__time {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      opacity: 0.78;
+    }
+
+    .sticky__time .icon {
+      width: 11px;
+      height: 11px;
+    }
+
+    .sticky__state {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.4;
+    }
+
+    .sticky.is-muted .sticky__state {
+      background: transparent;
+      box-shadow: inset 0 0 0 1.5px currentColor;
+    }
+
+    .sticky__title {
+      margin-top: 3px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .sticky__text {
+      display: -webkit-box;
+      margin-top: 2px;
+      overflow: hidden;
+      font-size: 12px;
+      line-height: 1.45;
+      opacity: 0.8;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .sticky.is-muted .sticky__title,
+    .sticky.is-muted .sticky__text {
+      opacity: 0.52;
+    }
+
+    .sticky__foot {
+      display: flex;
+      min-height: 44px;
+      margin-top: auto;
+      padding-top: 1px;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .sticky__date {
+      flex: 1;
+      color: currentColor;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      opacity: 0.58;
+      white-space: nowrap;
+    }
+
+    .sticky__btn {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      color: currentColor;
+      background: rgba(255, 255, 255, 0.28);
+      transition: transform var(--dur-fast) var(--ease), background var(--dur) var(--ease);
+    }
+
+    .sticky__btn:active {
+      transform: scale(0.92);
+    }
+
+    .sticky__btn .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .sticky__btn--bell {
+      color: var(--sticky-ink);
+      background: rgba(255, 255, 255, 0.36);
+    }
+
+    .sticky.is-muted .sticky__btn--bell {
+      color: color-mix(in srgb, var(--sticky-ink) 58%, transparent);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .reminder-summary {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .reminder-summary__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary-deep);
+    }
+
+    .reminder-dialog__time-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .reminder-dialog__mute {
+      display: flex;
+      padding: 10px 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--line-faint);
+      border-radius: 13px;
+      background: var(--subtle-bg);
+    }
+
+    .reminder-dialog__mute-label {
+      display: grid;
+      gap: 1px;
+    }
+
+    .reminder-dialog__mute-label strong {
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .reminder-dialog__mute-label small {
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    :root[data-theme="dark"] .sticky {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    :root[data-theme="dark"] .sticky[data-color="rose"] { --sticky-bg: #4b2b38; --sticky-ink: #ffe1ea; --sticky-tape: rgba(255, 255, 255, 0.14); }
+    :root[data-theme="dark"] .sticky[data-color="sky"] { --sticky-bg: #253c50; --sticky-ink: #dceeff; --sticky-tape: rgba(255, 255, 255, 0.14); }
+    :root[data-theme="dark"] .sticky[data-color="matcha"] { --sticky-bg: #2b4230; --sticky-ink: #dcf3de; --sticky-tape: rgba(255, 255, 255, 0.14); }
+    :root[data-theme="dark"] .sticky[data-color="yuzu"] { --sticky-bg: #4b3c22; --sticky-ink: #ffedc7; --sticky-tape: rgba(255, 255, 255, 0.14); }
+    :root[data-theme="dark"] .sticky[data-color="lavender"] { --sticky-bg: #3a2f52; --sticky-ink: #eadfff; --sticky-tape: rgba(255, 255, 255, 0.14); }
+    :root[data-theme="dark"] .sticky[data-color="peach"] { --sticky-bg: #4c342b; --sticky-ink: #ffe6d9; --sticky-tape: rgba(255, 255, 255, 0.14); }
+    :root[data-theme="dark"] .sticky[data-color="mint"] { --sticky-bg: #263f3a; --sticky-ink: #d9f5ed; --sticky-tape: rgba(255, 255, 255, 0.14); }
+    :root[data-theme="dark"] .sticky[data-color="sand"] { --sticky-bg: #42382a; --sticky-ink: #f4ead8; --sticky-tape: rgba(255, 255, 255, 0.14); }
+  </style>
+</head>
+<body data-page="reminders" data-page-title="navReminders">
+  <div class="scene" aria-hidden="true">
+    <img class="scene__art" src="assets/scene.svg" alt="">
+    <div class="scene__custom"></div>
+    <div class="scene__wash"></div>
+    <div class="scene__grain"></div>
+  </div>
+
+  <c-topbar></c-topbar>
+  <c-drawer></c-drawer>
+
+  <main class="app-main">
+    <div class="page-head">
+      <p class="page-kicker">LITTLE NUDGES</p>
+      <h1 class="page-title" data-i18n="remindersTitle">提醒事项</h1>
+      <p class="page-sub" data-i18n="remindersSub">像便签一样贴在眼前，重要的小事就不会溜走。</p>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="remindersTitle">提醒事项</h2>
+      <span class="section-note reminder-summary">
+        <span class="reminder-summary__dot"></span>
+        <span id="reminder-summary">8 NOTES · 2 MUTED</span>
+      </span>
+    </div>
+
+    <div class="sticky-grid" id="sticky-grid"></div>
+  </main>
+
+  <div class="dialog-layer" id="reminder-dialog" aria-hidden="true">
+    <div class="dialog-scrim" data-reminder-close></div>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="reminder-dialog-title">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title" id="reminder-dialog-title" data-i18n="editReminder">编辑提醒</h2>
+          <p class="dialog__sub" data-i18n="reminderContentPlaceholder">补充一点细节…</p>
+        </div>
+        <button class="dialog__close" type="button" data-reminder-close aria-label="关闭">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#x"></use></svg>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="reminder-title" data-i18n="reminderTitle">提醒标题</label>
+        <input class="input" id="reminder-title" type="text" maxlength="30" data-i18n-placeholder="reminderTitlePlaceholder" placeholder="要提醒什么？" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="reminder-text" data-i18n="reminderContent">提醒内容</label>
+        <textarea class="textarea" id="reminder-text" maxlength="140" data-i18n-placeholder="reminderContentPlaceholder" placeholder="补充一点细节…"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="reminder-time" data-i18n="reminderTime">提醒时间</label>
+        <input class="input" id="reminder-time" type="datetime-local">
+      </div>
+
+      <div class="reminder-dialog__mute">
+        <span class="reminder-dialog__mute-label">
+          <strong data-i18n="muteReminder">静音提醒</strong>
+          <small data-i18n="muteReminderHint">关闭后不会发送系统通知</small>
+        </span>
+        <label class="switch">
+          <input type="checkbox" id="reminder-muted">
+          <span class="switch__track"></span>
+        </label>
+      </div>
+
+      <div class="dialog__actions">
+        <button class="btn btn-ghost" type="button" data-reminder-close data-i18n="cancel">取消</button>
+        <button class="btn btn-primary" id="save-reminder" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+          <span data-i18n="save">保存</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/reminders.js"></script>
+</body>
+</html>

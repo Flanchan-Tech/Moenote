@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-scene="dawn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="app">
+  <title>日程表 · 萌记 Moenote</title>
+  <script src="js/core.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .schedule-stack {
+      display: grid;
+      margin-top: 18px;
+      gap: 12px;
+    }
+
+    .schedule-card {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    }
+
+    .schedule-card__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-kicker {
+      color: var(--primary-deep);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.15em;
+    }
+
+    .card-title {
+      margin-top: 2px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+      border: 1px solid var(--line-faint);
+      border-radius: 13px;
+      background: var(--subtle-bg);
+    }
+
+    .calendar-nav__btn {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .calendar-nav__btn:active {
+      background: var(--subtle-bg-strong);
+    }
+
+    .calendar-nav__btn .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .calendar-nav__label {
+      min-width: 88px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 650;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      margin-top: 14px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+
+    .calendar-weekdays span {
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .calendar-weekdays span:nth-child(6),
+    .calendar-weekdays span:nth-child(7) {
+      color: var(--primary-deep);
+      opacity: 0.72;
+    }
+
+    .calendar-grid {
+      display: grid;
+      margin-top: 4px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+
+    .calendar-day {
+      position: relative;
+      display: grid;
+      min-height: 38px;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calendar-day.is-outside {
+      color: var(--faint);
+      opacity: 0.42;
+    }
+
+    .calendar-day.is-weekend {
+      color: var(--primary-deep);
+    }
+
+    .calendar-day.is-today {
+      color: var(--ink-inverse);
+      background: linear-gradient(145deg, var(--primary-deep), color-mix(in srgb, var(--primary-deep) 72%, #081b18));
+      box-shadow: 0 5px 12px color-mix(in srgb, var(--primary) 28%, transparent);
+      font-weight: 700;
+    }
+
+    :root[data-theme="dark"] .calendar-day.is-today {
+      color: #2c172e;
+    }
+
+    .calendar-day.has-reminder::after {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--primary-deep);
+      transform: translateX(-50%);
+      content: "";
+    }
+
+    .calendar-day.is-today.has-reminder::after {
+      background: var(--ink-inverse);
+      opacity: 0.72;
+    }
+
+    .week-strip {
+      display: grid;
+      margin-top: 15px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .week-day {
+      display: grid;
+      min-height: 56px;
+      padding: 6px 2px;
+      place-items: center;
+      align-content: center;
+      gap: 2px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .week-day__name {
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .week-day__date {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .week-day.is-active {
+      border-color: color-mix(in srgb, var(--primary-deep) 28%, transparent);
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+    }
+
+    .week-day.is-today .week-day__date {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--ink-inverse);
+      background: var(--primary-deep);
+    }
+
+    .timetable {
+      margin-top: 9px;
+      border-top: 1px solid var(--line-faint);
+    }
+
+    .slot {
+      display: flex;
+      min-height: 64px;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .slot + .slot {
+      border-top: 1px dashed var(--line-faint);
+    }
+
+    .slot__rail {
+      display: grid;
+      width: 54px;
+      flex: none;
+      align-content: center;
+      gap: 1px;
+      border-right: 1px solid var(--line-faint);
+    }
+
+    .slot__period {
+      color: var(--primary-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .slot__time {
+      color: var(--faint);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slot__body {
+      display: flex;
+      min-width: 0;
+      min-height: 52px;
+      padding: 8px 4px 8px 7px;
+      flex: 1;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-soft);
+      background: transparent;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .slot__text {
+      display: -webkit-box;
+      overflow: hidden;
+      flex: 1;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .slot__text.is-empty {
+      color: var(--faint);
+    }
+
+    .repeat-badge {
+      display: inline-flex;
+      padding: 2px 7px;
+      flex: none;
+      align-items: center;
+      gap: 3px;
+      border-radius: 999px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .repeat-badge .icon {
+      width: 10px;
+      height: 10px;
+    }
+
+    .slot__repeat {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      margin: auto 0;
+      flex: none;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--faint);
+      background: var(--subtle-bg);
+      transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+    }
+
+    .slot__repeat .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .slot__repeat[aria-pressed="true"] {
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+    }
+
+    .schedule-week-meta {
+      color: var(--faint);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .weather-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(105% 80% at 88% 0%, rgba(255, 232, 177, 0.45), transparent 58%),
+        radial-gradient(90% 80% at 0% 100%, rgba(178, 207, 246, 0.35), transparent 60%),
+        var(--paper);
+    }
+
+    .weather-card__sun {
+      position: absolute;
+      top: -30px;
+      right: 24px;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 226, 150, 0.65), rgba(255, 226, 150, 0.12) 58%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .weather-now {
+      display: flex;
+      margin-top: 12px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .weather-now__icon {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      flex: none;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 19px;
+      color: #b47a24;
+      background: linear-gradient(145deg, #ffeaad, #ffd58a);
+      box-shadow: 0 9px 20px rgba(174, 120, 35, 0.2);
+    }
+
+    .weather-now__icon .icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    .weather-now__info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .weather-now__city {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .weather-now__temp {
+      display: flex;
+      margin-top: 1px;
+      align-items: baseline;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .weather-now__temp strong {
+      font-family: var(--font-display);
+      font-size: 39px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .weather-now__temp span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .weather-now__detail {
+      margin-top: 3px;
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .weather-tomorrow {
+      display: flex;
+      margin-top: 15px;
+      padding: 10px 12px;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line-faint);
+      border-radius: 15px;
+      background: var(--subtle-bg);
+    }
+
+    .weather-tomorrow__icon {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      flex: none;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--sky);
+      background: var(--subtle-bg-strong);
+    }
+
+    .weather-tomorrow__icon .icon {
+      width: 19px;
+      height: 19px;
+    }
+
+    .weather-tomorrow__text {
+      display: grid;
+      min-width: 0;
+      flex: 1;
+      gap: 1px;
+    }
+
+    .weather-tomorrow__text strong {
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .weather-tomorrow__text span {
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .weather-tomorrow__temp {
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-tomorrow__temp small {
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .schedule-dialog__repeat {
+      display: flex;
+      padding: 10px 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--line-faint);
+      border-radius: 13px;
+      background: var(--subtle-bg);
+    }
+
+    .schedule-dialog__repeat span {
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    @media (max-width: 380px) {
+      .repeat-badge {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .weather-now__icon .icon {
+        animation: float 5s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+    }
+  </style>
+</head>
+<body data-page="schedule" data-page-title="navSchedule">
+  <div class="scene" aria-hidden="true">
+    <img class="scene__art scene__art--base" src="assets/scene.svg" alt="">
+    <img class="scene__art scene__art--slot" data-scene-slot="utility" src="assets/writing-bg.jpg" alt="">
+    <div class="scene__custom"></div>
+    <div class="scene__wash"></div>
+    <div class="scene__grain"></div>
+  </div>
+
+  <c-topbar></c-topbar>
+  <c-drawer></c-drawer>
+
+  <main class="app-main">
+    <div class="page-head">
+      <p class="page-kicker">WEEKLY RHYTHM</p>
+      <h1 class="page-title" data-i18n="scheduleTitle">日程表</h1>
+      <p class="page-sub" data-i18n="scheduleSub">把一周轻轻排好，给喜欢的事留一点空。</p>
+    </div>
+
+    <div class="schedule-stack">
+      <section class="schedule-card">
+        <div class="schedule-card__head">
+          <div>
+            <p class="card-kicker">THIS MONTH</p>
+            <h2 class="card-title" data-i18n="monthCalendar">本月日历</h2>
+          </div>
+          <div class="calendar-nav">
+            <button class="calendar-nav__btn" id="calendar-prev" type="button" data-i18n-aria-label="prevMonth" aria-label="上个月">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-left"></use></svg>
+            </button>
+            <span class="calendar-nav__label" id="calendar-label">2026年12月</span>
+            <button class="calendar-nav__btn" id="calendar-next" type="button" data-i18n-aria-label="nextMonth" aria-label="下个月">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-right"></use></svg>
+            </button>
+          </div>
+        </div>
+        <div class="calendar-weekdays" id="calendar-weekdays"></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </section>
+
+      <section class="schedule-card">
+        <div class="schedule-card__head">
+          <div>
+            <p class="card-kicker">THIS WEEK</p>
+            <h2 class="card-title" data-i18n="weekSchedule">本周日程</h2>
+          </div>
+          <span class="schedule-week-meta" id="week-meta"></span>
+        </div>
+        <div class="week-strip" id="week-strip"></div>
+        <div class="timetable" id="timetable"></div>
+      </section>
+
+      <section class="schedule-card weather-card">
+        <div class="weather-card__sun" aria-hidden="true"></div>
+        <div class="schedule-card__head">
+          <div>
+            <p class="card-kicker">WEATHER</p>
+            <h2 class="card-title" data-i18n="weather">天气</h2>
+          </div>
+          <span class="schedule-week-meta" id="weather-city">东京</span>
+        </div>
+        <div class="weather-now">
+          <span class="weather-now__icon"><svg class="icon" id="weather-now-icon" aria-hidden="true"><use href="icons.svg#sun"></use></svg></span>
+          <div class="weather-now__info">
+            <p class="weather-now__city" id="weather-now-label">今日 · 晴</p>
+            <div class="weather-now__temp">
+              <strong id="weather-now-temp">12°</strong>
+              <span id="weather-now-range">H 12° / L 5°</span>
+            </div>
+            <p class="weather-now__detail" id="weather-now-detail">湿度 48% · 风 2.4 m/s</p>
+          </div>
+        </div>
+        <div class="weather-tomorrow">
+          <span class="weather-tomorrow__icon"><svg class="icon" id="weather-tomorrow-icon" aria-hidden="true"><use href="icons.svg#cloud-sun"></use></svg></span>
+          <span class="weather-tomorrow__text">
+            <strong data-i18n="weatherTomorrow">明日</strong>
+            <span id="weather-tomorrow-label">多云</span>
+          </span>
+          <span class="weather-tomorrow__temp" id="weather-tomorrow-temp">11° <small>/ 4°</small></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="dialog-layer" id="schedule-dialog" aria-hidden="true">
+    <div class="dialog-scrim" data-schedule-close></div>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="schedule-dialog-title">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title" id="schedule-dialog-title" data-i18n="scheduleEdit">编辑日程</h2>
+          <p class="dialog__sub" data-i18n="scheduleContent">这段时间想做什么？</p>
+        </div>
+        <button class="dialog__close" type="button" data-schedule-close aria-label="关闭">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#x"></use></svg>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="schedule-text" data-i18n="scheduleContent">这段时间想做什么？</label>
+        <textarea class="textarea" id="schedule-text" maxlength="120" data-i18n-placeholder="scheduleTextPlaceholder" placeholder="写下这一段时间的安排…"></textarea>
+      </div>
+
+      <div class="schedule-dialog__repeat">
+        <span data-i18n="scheduleRepeat">循环到每一周</span>
+        <label class="switch">
+          <input type="checkbox" id="schedule-repeat">
+          <span class="switch__track"></span>
+        </label>
+      </div>
+
+      <div class="dialog__actions">
+        <button class="btn btn-ghost" type="button" data-schedule-close data-i18n="cancel">取消</button>
+        <button class="btn btn-primary" id="save-schedule" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+          <span data-i18n="save">保存</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/schedule.js"></script>
+</body>
+</html>
