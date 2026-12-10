@@ -1,4 +1,4 @@
-﻿# 萌记 Moenote
+# 萌记 Moenote
 
 日系二次元 · 看板娘主题 · 磨玻璃 UI · 本地优先的笔记与备忘应用。当前版本 1.4.8。
 
@@ -126,12 +126,3 @@ pnpm dev:lan
 - UI 图标：本地 SVG
 - 第三方依赖与许可证：[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-## 发布到 GitHub
-
-见 [docs/GITHUB_RELEASE.md](docs/GITHUB_RELEASE.md)。上传前请确认：
-
-- [x] 没有提交 API Key、keystore、APK、`node_modules`
-- [x] 设置页 GitHub 地址已指向 `Flanchan-Tech/Moenote`
-- [x] 已添加 CC BY-NC 4.0 `LICENSE`
-- [ ] 用 release keystore 重新签名 APK
-- [x] 附上隐私政策、第三方声明和素材说明
