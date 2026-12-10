@@ -100,6 +100,7 @@ localStorage["moenote.app.v1"]
 
 ## 素材与授权
 
-- 看板娘头像 / 插画 / 背景图来自设计目录，已复制到 `public/assets/`
+- 项目整体采用 **CC BY-NC 4.0**，见根目录 [LICENSE](../LICENSE)
+- 看板娘头像 / 插画 / 背景图由 NovelAI 生成，不针对或模仿任何现实画师；已复制到 `public/assets/`
 - 标题字体：站酷快乐体（SIL OFL 1.1），文件在 `public/fonts/`
 - 设计源稿保持在 `../design/`，没有改动

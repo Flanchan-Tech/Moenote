@@ -7,16 +7,15 @@
 - [ ] 没有提交 `.env.local` 或任何 API Key
 - [ ] `app/public/pdfjs/pdf.worker.min.mjs` 存在（PDF 预览依赖）
 - [ ] `docs/screenshots/` 中是压缩后的截图，不是设备原始大图
-- [ ] 更新 README 里的 GitHub 地址和版本号
-- [ ] 选择并添加 `LICENSE`（当前默认未授权）
-- [ ] 如果公开图片，确认看板娘 / 背景图的授权
+- [x] 更新 README 里的 GitHub 地址和版本号
+- [x] 已添加 `LICENSE`（CC BY-NC 4.0）
+- [x] 看板娘 / 背景图由 NovelAI 生成，按 CC BY-NC 4.0 随项目提供
 
 ## 2. 仓库地址
 
-设置页的 GitHub 链接目前是占位地址。发布前可以：
-
-- 直接修改 `app/src/app/settings/page.tsx` 中的 `https://github.com/moenote`
-- 或者改成构建时环境变量，避免把个人仓库地址写死
+- 仓库：<https://github.com/Flianchan-Tech/Moenote>
+- 设置页链接已指向该地址
+- 看板娘与主题插画由 NovelAI 生成，不针对或模仿任何现实画师
 
 ## 3. 正式签名
 
@@ -69,9 +68,8 @@ keytool -genkeypair -v -keystore release.keystore -alias moenote `
 ## 7. 首次提交
 
 ```bash
-git init -b main
-git add .
-git commit -m "feat: add tomorrow weather and localization for Moenote 1.4.8"
-git remote add origin <your-repository-url>
+git remote add origin https://github.com/Flianchan-Tech/Moenote.git
 git push -u origin main
 ```
+
+仓库已在 GitHub 创建；如果初始化时勾选了 README，首次推送前先合并远端初始提交，不要把本地提交直接覆盖。

@@ -41,4 +41,4 @@ OpenWeatherMap / 和风天气的 Key 只保存在本机 `localStorage`，不会�
 
 ## 第三方
 
-第三方依赖和字体见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本项目的图片和插画资源权利归项目作者所有；在确认授权方式前，请勿单独转载。
+第三方依赖和字体见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。项目整体（含看板娘与主题插画）采用 [CC BY-NC 4.0](LICENSE)；非商业转载请保留署名和许可证链接，商业使用需另行授权。

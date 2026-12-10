@@ -470,8 +470,12 @@ export default function SettingsPage() {
             <span className="about-version">v1.4.8 · 2026.12</span>
           </div>
           <div className="settings-row">
-            <div className="settings-row__label"><strong>{t("GitHub 地址")}</strong><span>github.com/moenote</span></div>
-            <a className="about-link" href="https://github.com/moenote" target="_blank" rel="noreferrer"><Icon name="external" /><span>{t("打开链接")}</span></a>
+            <div className="settings-row__label"><strong>{t("GitHub 地址")}</strong><span>github.com/Flianchan-Tech/Moenote</span></div>
+            <a className="about-link" href="https://github.com/Flianchan-Tech/Moenote" target="_blank" rel="noreferrer"><Icon name="external" /><span>{t("打开链接")}</span></a>
+          </div>
+          <div className="settings-row">
+            <div className="settings-row__label"><strong>{t("许可证")}</strong><span>CC BY-NC 4.0</span></div>
+            <a className="about-link" href="https://github.com/Flianchan-Tech/Moenote/blob/main/LICENSE" target="_blank" rel="noreferrer"><Icon name="external" /><span>{t("查看")}</span></a>
           </div>
           <div className="about-foot">
             <Icon name="sparkles" className="icon--sm" />

@@ -4,6 +4,8 @@
 
 Moenote 由一个可交互的 Next.js Web App、9 屏高保真设计稿，以及一个独立 Android WebView 壳组成。数据默认只保存在本机，不依赖账号或云端。
 
+仓库：<https://github.com/Flianchan-Tech/Moenote>
+
 ![首页](docs/screenshots/home.jpg)
 
 ## 功能
@@ -118,17 +120,18 @@ pnpm dev:lan
 
 ## 资源与授权
 
-- 应用代码：尚未选择开源许可证；发布前请在 `LICENSE` 中明确授权方式
+- **项目整体（源代码、文档、看板娘与主题插画）采用 [CC BY-NC 4.0](LICENSE) 授权**：允许非商业用途的复制、修改与再分发，必须保留署名和许可证链接；商业使用需另行取得授权
+- 看板娘头像、侧滑栏插画与主题背景由 **NovelAI** 生成，不针对或模仿任何现实画师；项目内按 CC BY-NC 4.0 随项目提供
 - 标题字体：站酷快乐体（SIL OFL 1.1）
-- UI 图标：本地 SVG；看板娘头像与背景图来自项目设计资源
+- UI 图标：本地 SVG
 - 第三方依赖与许可证：[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ## 发布到 GitHub
 
 见 [docs/GITHUB_RELEASE.md](docs/GITHUB_RELEASE.md)。上传前请确认：
 
-- [ ] 没有提交 API Key、keystore、APK、`node_modules`
-- [ ] 替换设置页里的 GitHub 地址占位
-- [ ] 选择并添加 `LICENSE`
+- [x] 没有提交 API Key、keystore、APK、`node_modules`
+- [x] 设置页 GitHub 地址已指向 `Flianchan-Tech/Moenote`
+- [x] 已添加 CC BY-NC 4.0 `LICENSE`
 - [ ] 用 release keystore 重新签名 APK
-- [ ] 附上隐私政策和第三方声明
+- [x] 附上隐私政策、第三方声明和素材说明

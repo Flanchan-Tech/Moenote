@@ -177,6 +177,8 @@ const translations: Record<string, Translation> = {
   "关于萌记的一切": { en: "All about Moenote", ja: "萌記について" },
   "软件版本": { en: "Version", ja: "バージョン" },
   "GitHub 地址": { en: "GitHub", ja: "GitHub" },
+  "许可证": { en: "License", ja: "ライセンス" },
+  "查看": { en: "View", ja: "表示" },
   "打开链接": { en: "Open", ja: "開く" },
   "用一杯热可可和很多晚霞做成": {
     en: "Made with a cup of cocoa and plenty of sunsets.",
