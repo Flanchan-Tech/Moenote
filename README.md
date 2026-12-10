@@ -1,4 +1,4 @@
-# 萌记 Moenote
+﻿# 萌记 Moenote
 
 日系二次元 · 看板娘主题 · 磨玻璃 UI · 本地优先的笔记与备忘应用。当前版本 1.4.8。
 
@@ -125,4 +125,3 @@ pnpm dev:lan
 - 标题字体：站酷快乐体（SIL OFL 1.1）
 - UI 图标：本地 SVG
 - 第三方依赖与许可证：[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-
