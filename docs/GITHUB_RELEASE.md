@@ -1,4 +1,4 @@
-# GitHub 发布清单
+﻿# GitHub 发布清单
 
 ## 1. 上传前检查
 
@@ -13,7 +13,7 @@
 
 ## 2. 仓库地址
 
-- 仓库：<https://github.com/Flianchan-Tech/Moenote>
+- 仓库：<https://github.com/Flanchan-Tech/Moenote>
 - 设置页链接已指向该地址
 - 看板娘与主题插画由 NovelAI 生成，不针对或模仿任何现实画师
 
@@ -68,7 +68,7 @@ keytool -genkeypair -v -keystore release.keystore -alias moenote `
 ## 7. 首次提交
 
 ```bash
-git remote add origin https://github.com/Flianchan-Tech/Moenote.git
+git remote add origin https://github.com/Flanchan-Tech/Moenote.git
 git push -u origin main
 ```
 
