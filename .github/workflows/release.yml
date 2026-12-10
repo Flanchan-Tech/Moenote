@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.5
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        working-directory: app
+        run: pnpm install --frozen-lockfile
+
+      - name: Build APK
+        shell: pwsh
+        run: |
+          $sdk = $env:ANDROID_HOME
+          if (-not $sdk) { $sdk = "C:\Android\sdk" }
+          if (-not (Test-Path -LiteralPath $sdk)) {
+            throw "Android SDK not found at $sdk"
+          }
+          & ./scripts/build-android.ps1 `
+            -Sdk $sdk `
+            -JavaHome $env:JAVA_HOME `
+            -Python (Get-Command python).Source
+          if ($LASTEXITCODE -ne 0) { throw "Android build failed" }
+
+          $apk = Get-ChildItem "android-shell/build/moenote-*-debug.apk" |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if (-not $apk) { throw "APK was not produced" }
+          $hash = (Get-FileHash -LiteralPath $apk.FullName -Algorithm SHA256).Hash.ToLower()
+          $checksum = Join-Path $apk.DirectoryName "$($apk.BaseName).sha256"
+          "$hash  $($apk.Name)" | Set-Content -LiteralPath $checksum -Encoding ascii
+          Write-Output "APK=$($apk.FullName)"
+          Write-Output "SHA256=$hash"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Moenote v1.4.8
+          body_path: docs/release-notes-v1.4.8.md
+          files: |
+            android-shell/build/moenote-*-debug.apk
+            android-shell/build/moenote-*.sha256
+          draft: false
+          prerelease: false
