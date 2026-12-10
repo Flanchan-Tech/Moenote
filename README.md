@@ -101,7 +101,7 @@ pnpm dev:lan
 
 - 笔记、设置、笔记元数据：`localStorage["moenote.app.v1"]`
 - 文件内容：IndexedDB `moenote.files.v1`
-- 天气缓存：`localStorage["moenote.weather.v1"]`
+- 天气缓存：`localStorage["moenote.weather.v2"]`
 - 不登录、不上传笔记到云端；天气请求会发送城市名到所选提供商；定位仅在你点击「定位」时读取并解析城市
 - 详见 [PRIVACY.md](PRIVACY.md)
 

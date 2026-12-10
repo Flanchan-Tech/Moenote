@@ -1,4 +1,4 @@
-# 隐私说明
+﻿# 隐私说明
 
 Moenote 是本地优先应用，没有账号系统，也不会上传笔记正文到项目服务器。
 
@@ -6,7 +6,7 @@ Moenote 是本地优先应用，没有账号系统，也不会上传笔记正文
 
 - `localStorage["moenote.app.v1"]`：笔记、收藏夹、提醒、日程、设置、文件元数据
 - IndexedDB `moenote.files.v1`：导入文件的副本
-- `localStorage["moenote.weather.v1"]`：最近一次天气结果
+- `localStorage["moenote.weather.v2"]`：最近一次天气结果
 - Android App 还使用系统 WebView 存储保存上述数据
 
 卸载 App 或在系统设置里清除应用数据，会删除这些内容。
