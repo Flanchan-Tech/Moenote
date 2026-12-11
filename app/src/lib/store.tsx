@@ -59,6 +59,7 @@ interface StoreValue {
   removeDevice: (id: string) => void;
   updateSyncLan: (patch: Partial<SyncLan>) => void;
   mergeRemotePayload: (payload: unknown) => void;
+  importAppState: (next: Partial<AppState>) => void;
   resetDemo: () => void;
 }
 
@@ -476,6 +477,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const importAppState = useCallback((next: Partial<AppState>) => {
+    const imported = hydrateState(JSON.stringify({ ...next, sync: undefined }));
+    setState(imported);
+  }, []);
+
   const resetDemo = useCallback(() => {
     const next = cloneDefaults();
     next.settings.firstUse = new Date().toISOString();
@@ -519,6 +525,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       removeDevice,
       updateSyncLan,
       mergeRemotePayload,
+      importAppState,
       resetDemo,
     }),
     [
@@ -553,6 +560,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       removeDevice,
       updateSyncLan,
       mergeRemotePayload,
+      importAppState,
       resetDemo,
     ]
   );

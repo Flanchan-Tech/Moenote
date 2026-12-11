@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
 import { Icon } from "@/components/Icon";
 import { useI18n } from "@/lib/useI18n";
-import { formatShortDate, formatTime, formatDateTimeLocal } from "@/lib/utils";
+import { formatShortDateWithYear, formatTime, formatDateTimeLocal } from "@/lib/utils";
 import type { Reminder } from "@/lib/types";
 
 const COLORS = [
@@ -25,7 +25,7 @@ function dueLabel(time: string, t: (key: string) => string) {
   const tomorrow = new Date(today);
   tomorrow.setDate(today.getDate() + 1);
   const isTomorrow = date.toDateString() === tomorrow.toDateString();
-  const label = sameDay ? t("今天") : isTomorrow ? t("明天") : formatShortDate(time);
+  const label = sameDay ? t("今天") : isTomorrow ? t("明天") : formatShortDateWithYear(time);
   return `${label} ${formatTime(time)}`;
 }
 

@@ -3123,6 +3123,18 @@
       flex: none;
     }
 
+    .backup-actions {
+      display: flex;
+      margin-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .backup-actions .btn {
+      min-width: 0;
+      flex: 1 1 0;
+    }
+
     .profile-row {
       display: flex;
       padding: 8px 0 4px;

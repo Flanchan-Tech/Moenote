@@ -61,9 +61,12 @@ public class MainActivity extends Activity {
     private static final int REQUEST_FILE = 1001;
     private static final int REQUEST_BLUETOOTH = 1002;
     private static final int REQUEST_LOCATION = 1003;
+    private static final int REQUEST_SAVE_FILE = 1004;
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
+    private byte[] pendingSaveBytes;
+    private String pendingSaveMime;
     private String serverHost = "moenote.local";
     private boolean localMode = true;
     private LanSyncManager lanSyncManager;
@@ -394,6 +397,26 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void saveFile(String name, String base64Data, String mimeType) {
+            runOnUiThread(() -> {
+                try {
+                    pendingSaveBytes = Base64.decode(base64Data, Base64.DEFAULT);
+                    pendingSaveMime = mimeType == null || mimeType.isEmpty()
+                        ? "application/octet-stream" : mimeType;
+                    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                    intent.addCategory(Intent.CATEGORY_OPENABLE);
+                    intent.setType(pendingSaveMime);
+                    intent.putExtra(Intent.EXTRA_TITLE, name);
+                    startActivityForResult(intent, REQUEST_SAVE_FILE);
+                } catch (Exception error) {
+                    pendingSaveBytes = null;
+                    Log.e("MoenoteNative", "save file failed", error);
+                    Toast.makeText(MainActivity.this, "无法打开保存窗口", Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void shareFile(String name, String base64Data, String mimeType) {
             runOnUiThread(() -> {
                 if (android.os.Build.VERSION.SDK_INT < 29) {
@@ -485,7 +508,7 @@ public class MainActivity extends Activity {
             connection.setRequestMethod("GET");
             connection.setConnectTimeout(12000);
             connection.setReadTimeout(20000);
-            connection.setRequestProperty("User-Agent", "Moenote/1.4.8 (Android)");
+            connection.setRequestProperty("User-Agent", "Moenote/1.4.9 (Android)");
             connection.setRequestProperty("Accept", "application/json,text/plain,*/*");
             status = connection.getResponseCode();
             InputStream stream = status >= 400 ? connection.getErrorStream() : connection.getInputStream();
@@ -786,6 +809,23 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQUEST_SAVE_FILE) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null && pendingSaveBytes != null) {
+                try (OutputStream out = getContentResolver().openOutputStream(data.getData())) {
+                    if (out == null) throw new IllegalStateException("cannot open file");
+                    out.write(pendingSaveBytes);
+                    Toast.makeText(this, "备份已保存", Toast.LENGTH_LONG).show();
+                } catch (Exception error) {
+                    Log.e("MoenoteNative", "write backup failed", error);
+                    Toast.makeText(this, "备份保存失败", Toast.LENGTH_LONG).show();
+                }
+            } else {
+                Toast.makeText(this, "已取消备份", Toast.LENGTH_SHORT).show();
+            }
+            pendingSaveBytes = null;
+            pendingSaveMime = null;
+            return;
+        }
         if (requestCode == REQUEST_FILE) {
             if (filePathCallback == null) return;
             Uri[] results = null;

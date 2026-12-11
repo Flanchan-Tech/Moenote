@@ -144,6 +144,42 @@ const translations: Record<string, Translation> = {
   "模糊": { en: "Blur", ja: "ぼかし" },
   "数据与存储": { en: "Data & storage", ja: "データとストレージ" },
   "选择导出的笔记放在哪里": { en: "Where exported notes are saved", ja: "書き出したノートの保存先" },
+  "一键备份": { en: "One-tap backup", ja: "ワンタップバックアップ" },
+  "把设置、文件、笔记、提醒和日程打包成一个本地 JSON 文件。": {
+    en: "Pack settings, files, notes, reminders and schedule into one local JSON file.",
+    ja: "設定・ファイル・ノート・リマインダー・予定を1つのローカル JSON にまとめます。",
+  },
+  "打包中…": { en: "Packing…", ja: "まとめています…" },
+  "备份到文件": { en: "Back up to file", ja: "ファイルにバックアップ" },
+  "从文件还原": { en: "Restore from file", ja: "ファイルから復元" },
+  "还原中…": { en: "Restoring…", ja: "復元中…" },
+  "备份包含天气 API Key，请妥善保管；还原会覆盖当前萌记数据。": {
+    en: "The backup includes the weather API key; keep it safe. Restoring replaces current Moenote data.",
+    ja: "バックアップには天気 API Key が含まれます。安全に保管してください。復元すると現在のデータは上書きされます。",
+  },
+  "正在打包备份…": { en: "Packing backup…", ja: "バックアップを作成中…" },
+  "备份已保存（{count} 个文件，{size}）": {
+    en: "Backup saved ({count} files, {size})",
+    ja: "バックアップを保存しました（{count} ファイル、{size}）",
+  },
+  "备份失败：{message}": { en: "Backup failed: {message}", ja: "バックアップに失敗しました：{message}" },
+  "未知错误": { en: "Unknown error", ja: "不明なエラー" },
+  "还原会覆盖当前萌记里的所有数据，确定继续吗？": {
+    en: "Restoring replaces all current Moenote data. Continue?",
+    ja: "復元すると現在の萌記データがすべて上書きされます。続行しますか？",
+  },
+  "正在还原备份…": { en: "Restoring backup…", ja: "バックアップを復元中…" },
+  "备份已还原，正在刷新…": { en: "Backup restored. Refreshing…", ja: "バックアップを復元しました。再読み込みします…" },
+  "还原失败：{message}": { en: "Restore failed: {message}", ja: "復元に失敗しました：{message}" },
+  "备份文件无效或损坏": { en: "Backup file is invalid or damaged", ja: "バックアップファイルが無効か破損しています" },
+  "已打开保存窗口，请选择保存位置": {
+    en: "Save dialog opened. Choose where to keep the backup.",
+    ja: "保存画面を開きました。保存先を選んでください。",
+  },
+  "备份文件不是有效的 JSON": { en: "Backup file is not valid JSON", ja: "バックアップファイルが有効な JSON ではありません" },
+  "不是萌记备份文件": { en: "Not a Moenote backup file", ja: "萌記のバックアップファイルではありません" },
+  "备份文件来自更高版本的萌记": { en: "Backup comes from a newer Moenote version", ja: "より新しい萌記のバックアップです" },
+  "备份内容不完整": { en: "Backup content is incomplete", ja: "バックアップの内容が不完全です" },
   "导出笔记位置": { en: "Export location", ja: "書き出し先" },
   "系统下载文件夹": { en: "Downloads folder", ja: "ダウンロード" },
   "文档 / Moenote": { en: "Documents / Moenote", ja: "ドキュメント / Moenote" },
@@ -670,6 +706,8 @@ const translations: Record<string, Translation> = {
   "蓝牙 RFCOMM · 手机直连": { en: "Bluetooth RFCOMM · phone-to-phone", ja: "Bluetooth RFCOMM・スマホ同士" },
   "本机": { en: "This phone", ja: "この端末" },
   "已连接": { en: "Connected", ja: "接続済み" },
+  "断开房间": { en: "Leave room", ja: "ルームを退出" },
+  "自动同步": { en: "Auto sync", ja: "自動同期" },
 };
 
 export function translate(locale: Locale, key: string, vars?: Record<string, string | number>): string {

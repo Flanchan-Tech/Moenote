@@ -1,11 +1,12 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { Icon } from "@/components/Icon";
 import { DEFAULT_SIGNATURE } from "@/lib/defaults";
 import { useI18n } from "@/lib/useI18n";
-import { CITY_SUGGESTIONS, normalizeCity } from "@/lib/utils";
+import { backupFilename, buildBackup, readBackupFile, restoreBackup, saveBackupFile } from "@/lib/backup";
+import { CITY_SUGGESTIONS, formatBytes, normalizeCity } from "@/lib/utils";
 import { WEATHER_PROVIDERS } from "@/lib/weather";
 import type { Accent, ThemeSlot, WeatherProvider } from "@/lib/types";
 
@@ -69,7 +70,7 @@ function compressImage(file: File, maxEdge: number): Promise<string> {
 }
 
 export default function SettingsPage() {
-  const { state, updateSettings, applyPreset, toast } = useStore();
+  const { state, updateSettings, applyPreset, importAppState, toast } = useStore();
   const { t, locale } = useI18n();
   const s = state.settings;
   const signatureValue = s.signature === DEFAULT_SIGNATURE ? t(DEFAULT_SIGNATURE) : s.signature;
@@ -77,7 +78,9 @@ export default function SettingsPage() {
   const [name, setName] = useState(s.name);
   const [busySlot, setBusySlot] = useState<ThemeSlot | null>(null);
   const [locating, setLocating] = useState(false);
+  const [backupBusy, setBackupBusy] = useState<"backup" | "restore" | null>(null);
   const fileInputs = useRef<Record<string, HTMLInputElement | null>>({});
+  const backupInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const handler = (raw: string) => {
@@ -112,6 +115,51 @@ export default function SettingsPage() {
     setLocating(true);
     toast("正在获取手机定位…", "success");
     bridge.requestCity();
+  };
+
+  const backupToFile = async () => {
+    if (backupBusy) return;
+    setBackupBusy("backup");
+    toast(t("正在打包备份…"), "info");
+    try {
+      const backup = await buildBackup(state);
+      const json = JSON.stringify(backup);
+      const size = new Blob([json]).size;
+      const mode = await saveBackupFile(backupFilename(), json);
+      if (mode === "native") {
+        toast(t("已打开保存窗口，请选择保存位置"), "info");
+      } else {
+        toast(t("备份已保存（{count} 个文件，{size}）", {
+          count: backup.files.length,
+          size: formatBytes(size),
+        }), "success");
+      }
+    } catch (reason) {
+      toast(t("备份失败：{message}", {
+        message: t(reason instanceof Error ? reason.message : "未知错误"),
+      }), "danger");
+    } finally {
+      setBackupBusy(null);
+    }
+  };
+
+  const restoreFromFile = async (file: File) => {
+    if (backupBusy) return;
+    if (!window.confirm(t("还原会覆盖当前萌记里的所有数据，确定继续吗？"))) return;
+    setBackupBusy("restore");
+    toast(t("正在还原备份…"), "info");
+    try {
+      const raw = await readBackupFile(file);
+      const next = await restoreBackup(raw);
+      importAppState(next);
+      toast(t("备份已还原，正在刷新…"), "success");
+      window.setTimeout(() => window.location.reload(), 700);
+    } catch (reason) {
+      toast(t("还原失败：{message}", {
+        message: t(reason instanceof Error ? reason.message : "备份文件无效或损坏"),
+      }), "danger");
+      setBackupBusy(null);
+    }
   };
 
   useEffect(() => {
@@ -376,6 +424,34 @@ export default function SettingsPage() {
               <option value="documents">{t("文档 / Moenote")}</option>
             </select>
           </div>
+          <div className="settings-row settings-row--block backup-row">
+            <div className="settings-row__label">
+              <strong>{t("一键备份")}</strong>
+              <span>{t("把设置、文件、笔记、提醒和日程打包成一个本地 JSON 文件。")}</span>
+            </div>
+            <div className="backup-actions">
+              <button className="btn btn-soft" type="button" onClick={() => void backupToFile()} disabled={backupBusy !== null}>
+                <Icon name="download" />
+                <span>{backupBusy === "backup" ? t("打包中…") : t("备份到文件")}</span>
+              </button>
+              <button className="btn btn-ghost" type="button" onClick={() => backupInputRef.current?.click()} disabled={backupBusy !== null}>
+                <Icon name="upload" />
+                <span>{backupBusy === "restore" ? t("还原中…") : t("从文件还原")}</span>
+              </button>
+            </div>
+            <p className="field-hint">{t("备份包含天气 API Key，请妥善保管；还原会覆盖当前萌记数据。")}</p>
+            <input
+              ref={backupInputRef}
+              type="file"
+              accept="application/json,.json"
+              hidden
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) void restoreFromFile(file);
+              }}
+            />
+          </div>
         </section>
 
         <section className="settings-card">
@@ -467,7 +543,7 @@ export default function SettingsPage() {
           </div>
           <div className="settings-row">
             <div className="settings-row__label"><strong>{t("软件版本")}</strong></div>
-            <span className="about-version">v1.4.8 · 2026.12</span>
+            <span className="about-version">v1.4.9 · 2026.12</span>
           </div>
           <div className="settings-row">
             <div className="settings-row__label"><strong>{t("GitHub 地址")}</strong><span>github.com/Flanchan-Tech/Moenote</span></div>

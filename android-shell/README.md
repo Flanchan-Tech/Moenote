@@ -1,4 +1,11 @@
-# 萌记 Moenote · Android 1.4.8（离线 + 局域网发现 + 蓝牙直连 + 三语）
+# 萌记 Moenote · Android 1.4.9（离线 + 局域网发现 + 蓝牙直连 + 三语）
+
+## 1.4.9 备份还原与提醒年份
+
+- 设置页新增一键备份与从文件还原
+- 备份包含设置、文件内容、笔记、收藏夹、提醒和日程；重装后可还原
+- 提醒事项日期显示两位年份（YY.MM.DD）
+- Android 使用系统保存面板选择备份位置，文件不依赖应用数据目录
 
 ## 1.4.8 明日天气
 
@@ -150,9 +157,9 @@
 
 ## 产物
 
-- APK：`build/moenote-1.4.8-debug.apk`
+- APK：`build/moenote-1.4.9-debug.apk`
 - 包名：`com.moenote.app`
-- versionCode 19 / versionName 1.4.8
+- versionCode 20 / versionName 1.4.9
 - minSdk 24 / targetSdk 36
 - Debug 签名，用于真机测试
 

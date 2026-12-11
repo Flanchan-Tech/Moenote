@@ -47,6 +47,12 @@ export function formatShortDate(value: string): string {
   return `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
 }
 
+export function formatShortDateWithYear(value: string): string {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return `${String(d.getFullYear()).slice(-2)}.${formatShortDate(value)}`;
+}
+
 export function formatDate(value: string): string {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;

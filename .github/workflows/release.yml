@@ -69,8 +69,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          name: Moenote v1.4.8
-          body_path: docs/release-notes-v1.4.8.md
+          name: Moenote ${{ github.ref_name }}
+          body_path: docs/release-notes-${{ github.ref_name }}.md
           files: |
             android-shell/build/moenote-*-debug.apk
             android-shell/build/moenote-*.sha256
